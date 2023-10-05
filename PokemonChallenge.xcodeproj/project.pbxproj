@@ -13,7 +13,6 @@
 		1951537B2ACF772800677A97 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 195153792ACF772800677A97 /* Main.storyboard */; };
 		1951537D2ACF772900677A97 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1951537C2ACF772900677A97 /* Assets.xcassets */; };
 		195153802ACF772900677A97 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1951537E2ACF772900677A97 /* LaunchScreen.storyboard */; };
-		1951538B2ACF772900677A97 /* PokemonChallengeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1951538A2ACF772900677A97 /* PokemonChallengeTests.swift */; };
 		195153952ACF772900677A97 /* PokemonChallengeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153942ACF772900677A97 /* PokemonChallengeUITests.swift */; };
 		195153972ACF772900677A97 /* PokemonChallengeUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153962ACF772900677A97 /* PokemonChallengeUITestsLaunchTests.swift */; };
 		195153B12ACF781F00677A97 /* Dashboard.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 195153AA2ACF781F00677A97 /* Dashboard.storyboard */; };
@@ -37,6 +36,9 @@
 		195153D12ACF783800677A97 /* FavoritesModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153CA2ACF783800677A97 /* FavoritesModels.swift */; };
 		195153D22ACF783800677A97 /* FavoritesWorker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153CB2ACF783800677A97 /* FavoritesWorker.swift */; };
 		195153D32ACF783800677A97 /* FavoritesRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153CC2ACF783800677A97 /* FavoritesRouter.swift */; };
+		195153D82ACF7D2400677A97 /* DashboardViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153D72ACF7D2400677A97 /* DashboardViewControllerTests.swift */; };
+		195153DA2ACF7D3200677A97 /* CardDetailsViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153D92ACF7D3200677A97 /* CardDetailsViewControllerTests.swift */; };
+		195153DC2ACF7D3E00677A97 /* FavoritesViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153DB2ACF7D3E00677A97 /* FavoritesViewControllerTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -66,7 +68,6 @@
 		1951537F2ACF772900677A97 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		195153812ACF772900677A97 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		195153862ACF772900677A97 /* PokemonChallengeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PokemonChallengeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		1951538A2ACF772900677A97 /* PokemonChallengeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonChallengeTests.swift; sourceTree = "<group>"; };
 		195153902ACF772900677A97 /* PokemonChallengeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PokemonChallengeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		195153942ACF772900677A97 /* PokemonChallengeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonChallengeUITests.swift; sourceTree = "<group>"; };
 		195153962ACF772900677A97 /* PokemonChallengeUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonChallengeUITestsLaunchTests.swift; sourceTree = "<group>"; };
@@ -93,6 +94,9 @@
 		195153CA2ACF783800677A97 /* FavoritesModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesModels.swift; sourceTree = "<group>"; };
 		195153CB2ACF783800677A97 /* FavoritesWorker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesWorker.swift; sourceTree = "<group>"; };
 		195153CC2ACF783800677A97 /* FavoritesRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesRouter.swift; sourceTree = "<group>"; };
+		195153D72ACF7D2400677A97 /* DashboardViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewControllerTests.swift; sourceTree = "<group>"; };
+		195153D92ACF7D3200677A97 /* CardDetailsViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardDetailsViewControllerTests.swift; sourceTree = "<group>"; };
+		195153DB2ACF7D3E00677A97 /* FavoritesViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewControllerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -159,7 +163,9 @@
 		195153892ACF772900677A97 /* PokemonChallengeTests */ = {
 			isa = PBXGroup;
 			children = (
-				1951538A2ACF772900677A97 /* PokemonChallengeTests.swift */,
+				195153D62ACF7CFF00677A97 /* Favorites */,
+				195153D52ACF7CFA00677A97 /* CardDetails */,
+				195153D42ACF7CF400677A97 /* Dashboard */,
 			);
 			path = PokemonChallengeTests;
 			sourceTree = "<group>";
@@ -230,6 +236,30 @@
 				195153CA2ACF783800677A97 /* FavoritesModels.swift */,
 				195153CB2ACF783800677A97 /* FavoritesWorker.swift */,
 				195153CC2ACF783800677A97 /* FavoritesRouter.swift */,
+			);
+			path = Favorites;
+			sourceTree = "<group>";
+		};
+		195153D42ACF7CF400677A97 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				195153D72ACF7D2400677A97 /* DashboardViewControllerTests.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		195153D52ACF7CFA00677A97 /* CardDetails */ = {
+			isa = PBXGroup;
+			children = (
+				195153D92ACF7D3200677A97 /* CardDetailsViewControllerTests.swift */,
+			);
+			path = CardDetails;
+			sourceTree = "<group>";
+		};
+		195153D62ACF7CFF00677A97 /* Favorites */ = {
+			isa = PBXGroup;
+			children = (
+				195153DB2ACF7D3E00677A97 /* FavoritesViewControllerTests.swift */,
 			);
 			path = Favorites;
 			sourceTree = "<group>";
@@ -396,7 +426,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1951538B2ACF772900677A97 /* PokemonChallengeTests.swift in Sources */,
+				195153DA2ACF7D3200677A97 /* CardDetailsViewControllerTests.swift in Sources */,
+				195153DC2ACF7D3E00677A97 /* FavoritesViewControllerTests.swift in Sources */,
+				195153D82ACF7D2400677A97 /* DashboardViewControllerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
