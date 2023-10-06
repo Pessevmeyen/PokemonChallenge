@@ -3,47 +3,14 @@
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
-        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--Favorites-->
-        <scene sceneID="cSd-mc-eyL">
-            <objects>
-                <viewController title="Favorites" id="sPJ-dV-vrU" customClass="FavoritesViewController" customModule="Pokemon" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="C2y-24-fmR">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <viewLayoutGuide key="safeArea" id="VgI-Vl-rZM"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </view>
-                    <tabBarItem key="tabBarItem" title="Favorites" image="heart" catalog="system" id="Xp6-km-nJk"/>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="gAy-JY-Rws" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="566" y="127"/>
-        </scene>
-        <!--Dashboard-->
-        <scene sceneID="9ny-Lq-Nrg">
-            <objects>
-                <viewController title="Dashboard" id="bGM-Hs-uiD" customClass="DashboardViewController" customModule="Pokemon" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="iYa-43-fZC">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <viewLayoutGuide key="safeArea" id="N73-D4-cFb"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </view>
-                    <tabBarItem key="tabBarItem" title="Dashboard" image="house" catalog="system" id="ZkA-N7-Oi6"/>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="fx7-md-6g3" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="566" y="-629"/>
-        </scene>
         <!--Main Tab Bar View Controller-->
         <scene sceneID="Jem-BI-csG">
             <objects>
-                <tabBarController id="5ye-LD-hXo" customClass="MainTabBarViewController" customModule="Pokemon" customModuleProvider="target" sceneMemberID="viewController">
+                <tabBarController storyboardIdentifier="MainTabBarViewController" id="5ye-LD-hXo" customClass="MainTabBarViewController" customModule="Pokemon" customModuleProvider="target" sceneMemberID="viewController">
                     <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" itemPositioning="fill" id="8re-wa-LNE">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="49"/>
                         <autoresizingMask key="autoresizingMask"/>
@@ -52,10 +19,6 @@
                         <color key="selectedImageTintColor" systemColor="labelColor"/>
                         <tabBarAppearance key="standardAppearance"/>
                     </tabBar>
-                    <connections>
-                        <segue destination="bGM-Hs-uiD" kind="relationship" relationship="viewControllers" id="xsT-Y4-Nel"/>
-                        <segue destination="sPJ-dV-vrU" kind="relationship" relationship="viewControllers" id="kV8-Hu-0Wp"/>
-                    </connections>
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="9ZA-af-QCe" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -63,13 +26,8 @@
         </scene>
     </scenes>
     <resources>
-        <image name="heart" catalog="system" width="128" height="107"/>
-        <image name="house" catalog="system" width="128" height="104"/>
         <systemColor name="labelColor">
             <color red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
     </resources>
 </document>

@@ -24,13 +24,15 @@ class MainTabBarViewController: UITabBarController, UITabBarControllerDelegate {
 
     private func setTabBarItems() {
         let dashboard = UINavigationController(rootViewController: DashboardViewController())
+        dashboard.topViewController?.title = "Dashboard"
         dashboard.tabBarItem = UITabBarItem(
-            title: nil,
+            title: "Dashboard",
             image: UIImage(systemName: "house"),
             selectedImage: UIImage(systemName: "house.fill")
         )
 
         let favorites = UINavigationController(rootViewController: FavoritesViewController())
+        favorites.topViewController?.title = "Favorites"
         favorites.tabBarItem = UITabBarItem(
             title: "Favorites",
             image: UIImage(systemName: "heart"),
