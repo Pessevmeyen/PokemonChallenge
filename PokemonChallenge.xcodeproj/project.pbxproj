@@ -39,6 +39,9 @@
 		195153D82ACF7D2400677A97 /* DashboardViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153D72ACF7D2400677A97 /* DashboardViewControllerTests.swift */; };
 		195153DA2ACF7D3200677A97 /* CardDetailsViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153D92ACF7D3200677A97 /* CardDetailsViewControllerTests.swift */; };
 		195153DC2ACF7D3E00677A97 /* FavoritesViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153DB2ACF7D3E00677A97 /* FavoritesViewControllerTests.swift */; };
+		19B5A6A42AD0706C0063E1CD /* Extensions in Resources */ = {isa = PBXBuildFile; fileRef = 19B5A6A32AD0706B0063E1CD /* Extensions */; };
+		19B5A6A92AD075210063E1CD /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = 19B5A6A82AD075210063E1CD /* SDWebImage */; };
+		19B5A6AB2AD075210063E1CD /* SDWebImageMapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 19B5A6AA2AD075210063E1CD /* SDWebImageMapKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -97,6 +100,8 @@
 		195153D72ACF7D2400677A97 /* DashboardViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewControllerTests.swift; sourceTree = "<group>"; };
 		195153D92ACF7D3200677A97 /* CardDetailsViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardDetailsViewControllerTests.swift; sourceTree = "<group>"; };
 		195153DB2ACF7D3E00677A97 /* FavoritesViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewControllerTests.swift; sourceTree = "<group>"; };
+		19B5A6A32AD0706B0063E1CD /* Extensions */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Extensions; sourceTree = "<group>"; };
+		19B5A6A62AD072ED0063E1CD /* API */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = API; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -104,6 +109,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				19B5A6AB2AD075210063E1CD /* SDWebImageMapKit in Frameworks */,
+				19B5A6A92AD075210063E1CD /* SDWebImage in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -127,6 +134,8 @@
 		195153672ACF772800677A97 = {
 			isa = PBXGroup;
 			children = (
+				19B5A6A62AD072ED0063E1CD /* API */,
+				19B5A6A32AD0706B0063E1CD /* Extensions */,
 				195153A32ACF773B00677A97 /* Configurations */,
 				195153722ACF772800677A97 /* PokemonChallenge */,
 				195153892ACF772900677A97 /* PokemonChallengeTests */,
@@ -280,6 +289,10 @@
 			dependencies = (
 			);
 			name = PokemonChallenge;
+			packageProductDependencies = (
+				19B5A6A82AD075210063E1CD /* SDWebImage */,
+				19B5A6AA2AD075210063E1CD /* SDWebImageMapKit */,
+			);
 			productName = PokemonChallenge;
 			productReference = 195153702ACF772800677A97 /* PokemonChallenge.app */;
 			productType = "com.apple.product-type.application";
@@ -352,6 +365,9 @@
 				Base,
 			);
 			mainGroup = 195153672ACF772800677A97;
+			packageReferences = (
+				19B5A6A72AD075210063E1CD /* XCRemoteSwiftPackageReference "SDWebImage" */,
+			);
 			productRefGroup = 195153712ACF772800677A97 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -373,6 +389,7 @@
 				195153CD2ACF783800677A97 /* Favorites.storyboard in Resources */,
 				1951537D2ACF772900677A97 /* Assets.xcassets in Resources */,
 				1951537B2ACF772800677A97 /* Main.storyboard in Resources */,
+				19B5A6A42AD0706C0063E1CD /* Extensions in Resources */,
 				195153B12ACF781F00677A97 /* Dashboard.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -762,6 +779,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		19B5A6A72AD075210063E1CD /* XCRemoteSwiftPackageReference "SDWebImage" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SDWebImage/SDWebImage.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 5.18.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		19B5A6A82AD075210063E1CD /* SDWebImage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 19B5A6A72AD075210063E1CD /* XCRemoteSwiftPackageReference "SDWebImage" */;
+			productName = SDWebImage;
+		};
+		19B5A6AA2AD075210063E1CD /* SDWebImageMapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 19B5A6A72AD075210063E1CD /* XCRemoteSwiftPackageReference "SDWebImage" */;
+			productName = SDWebImageMapKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 195153682ACF772800677A97 /* Project object */;
 }
