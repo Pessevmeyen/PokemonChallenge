@@ -42,6 +42,7 @@
 		19B5A6A42AD0706C0063E1CD /* Extensions in Resources */ = {isa = PBXBuildFile; fileRef = 19B5A6A32AD0706B0063E1CD /* Extensions */; };
 		19B5A6A92AD075210063E1CD /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = 19B5A6A82AD075210063E1CD /* SDWebImage */; };
 		19B5A6AB2AD075210063E1CD /* SDWebImageMapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 19B5A6AA2AD075210063E1CD /* SDWebImageMapKit */; };
+		19B5A6B42AD07C100063E1CD /* API in Resources */ = {isa = PBXBuildFile; fileRef = 19B5A6A62AD072ED0063E1CD /* API */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -62,7 +63,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		195153702ACF772800677A97 /* PokemonChallenge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PokemonChallenge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		195153702ACF772800677A97 /* Pokemon Test.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Pokemon Test.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		195153732ACF772800677A97 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		195153752ACF772800677A97 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		195153772ACF772800677A97 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -147,7 +148,7 @@
 		195153712ACF772800677A97 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				195153702ACF772800677A97 /* PokemonChallenge.app */,
+				195153702ACF772800677A97 /* Pokemon Test.app */,
 				195153862ACF772900677A97 /* PokemonChallengeTests.xctest */,
 				195153902ACF772900677A97 /* PokemonChallengeUITests.xctest */,
 			);
@@ -294,7 +295,7 @@
 				19B5A6AA2AD075210063E1CD /* SDWebImageMapKit */,
 			);
 			productName = PokemonChallenge;
-			productReference = 195153702ACF772800677A97 /* PokemonChallenge.app */;
+			productReference = 195153702ACF772800677A97 /* Pokemon Test.app */;
 			productType = "com.apple.product-type.application";
 		};
 		195153852ACF772900677A97 /* PokemonChallengeTests */ = {
@@ -384,6 +385,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				19B5A6B42AD07C100063E1CD /* API in Resources */,
 				195153BF2ACF782C00677A97 /* CardDetails.storyboard in Resources */,
 				195153802ACF772900677A97 /* LaunchScreen.storyboard in Resources */,
 				195153CD2ACF783800677A97 /* Favorites.storyboard in Resources */,
@@ -493,8 +495,9 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
-		195153982ACF772900677A97 /* Debug */ = {
+		195153982ACF772900677A97 /* Development */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 195153A42ACF774B00677A97 /* Development.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -551,10 +554,11 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
-			name = Debug;
+			name = Development;
 		};
-		195153992ACF772900677A97 /* Release */ = {
+		195153992ACF772900677A97 /* Production */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 195153A52ACF775800677A97 /* Production.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -605,10 +609,11 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VALIDATE_PRODUCT = YES;
 			};
-			name = Release;
+			name = Production;
 		};
-		1951539B2ACF772900677A97 /* Debug */ = {
+		1951539B2ACF772900677A97 /* Development */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 195153A42ACF774B00677A97 /* Development.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -620,23 +625,24 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.furkan.PokemonChallenge;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID)";
+				PRODUCT_NAME = "$(APP_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
-			name = Debug;
+			name = Development;
 		};
-		1951539C2ACF772900677A97 /* Release */ = {
+		1951539C2ACF772900677A97 /* Production */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 195153A52ACF775800677A97 /* Production.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -648,23 +654,24 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.furkan.PokemonChallenge;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID)";
+				PRODUCT_NAME = "$(APP_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
-			name = Release;
+			name = Production;
 		};
-		1951539E2ACF772900677A97 /* Debug */ = {
+		1951539E2ACF772900677A97 /* Development */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 195153A42ACF774B00677A97 /* Development.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -681,10 +688,11 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PokemonChallenge.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PokemonChallenge";
 			};
-			name = Debug;
+			name = Development;
 		};
-		1951539F2ACF772900677A97 /* Release */ = {
+		1951539F2ACF772900677A97 /* Production */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 195153A52ACF775800677A97 /* Production.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -701,10 +709,11 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PokemonChallenge.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PokemonChallenge";
 			};
-			name = Release;
+			name = Production;
 		};
-		195153A12ACF772900677A97 /* Debug */ = {
+		195153A12ACF772900677A97 /* Development */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 195153A42ACF774B00677A97 /* Development.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
@@ -719,10 +728,11 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = PokemonChallenge;
 			};
-			name = Debug;
+			name = Development;
 		};
-		195153A22ACF772900677A97 /* Release */ = {
+		195153A22ACF772900677A97 /* Production */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 195153A52ACF775800677A97 /* Production.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
@@ -737,7 +747,7 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = PokemonChallenge;
 			};
-			name = Release;
+			name = Production;
 		};
 /* End XCBuildConfiguration section */
 
@@ -745,38 +755,38 @@
 		1951536B2ACF772800677A97 /* Build configuration list for PBXProject "PokemonChallenge" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				195153982ACF772900677A97 /* Debug */,
-				195153992ACF772900677A97 /* Release */,
+				195153982ACF772900677A97 /* Development */,
+				195153992ACF772900677A97 /* Production */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Production;
 		};
 		1951539A2ACF772900677A97 /* Build configuration list for PBXNativeTarget "PokemonChallenge" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				1951539B2ACF772900677A97 /* Debug */,
-				1951539C2ACF772900677A97 /* Release */,
+				1951539B2ACF772900677A97 /* Development */,
+				1951539C2ACF772900677A97 /* Production */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Production;
 		};
 		1951539D2ACF772900677A97 /* Build configuration list for PBXNativeTarget "PokemonChallengeTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				1951539E2ACF772900677A97 /* Debug */,
-				1951539F2ACF772900677A97 /* Release */,
+				1951539E2ACF772900677A97 /* Development */,
+				1951539F2ACF772900677A97 /* Production */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Production;
 		};
 		195153A02ACF772900677A97 /* Build configuration list for PBXNativeTarget "PokemonChallengeUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				195153A12ACF772900677A97 /* Debug */,
-				195153A22ACF772900677A97 /* Release */,
+				195153A12ACF772900677A97 /* Development */,
+				195153A22ACF772900677A97 /* Production */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Production;
 		};
 /* End XCConfigurationList section */
 
