@@ -30,7 +30,8 @@ final class DashboardViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "adasdad"
+        view.backgroundColor = .white
+        title = "Dashboard"
     }
     
     // MARK: Setup

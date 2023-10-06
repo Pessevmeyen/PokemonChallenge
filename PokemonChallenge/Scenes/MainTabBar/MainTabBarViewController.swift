@@ -11,8 +11,32 @@ class MainTabBarViewController: UITabBarController, UITabBarControllerDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        setTabBarAttributes()
+        setTabBarItems()
     }
 
+    private func setTabBarAttributes() {
+        tabBar.tintColor = .label
+        tabBar.layer.borderWidth = 1.0
+        tabBar.layer.borderColor = UIColor.lightGray.cgColor
+        delegate = self
+    }
+
+    private func setTabBarItems() {
+        let dashboard = UINavigationController(rootViewController: DashboardViewController())
+        dashboard.tabBarItem = UITabBarItem(
+            title: nil,
+            image: UIImage(systemName: "house"),
+            selectedImage: UIImage(systemName: "house.fill")
+        )
+
+        let favorites = UINavigationController(rootViewController: FavoritesViewController())
+        favorites.tabBarItem = UITabBarItem(
+            title: "Favorites",
+            image: UIImage(systemName: "heart"),
+            selectedImage: UIImage(systemName: "heart.fill")
+        )
+
+        viewControllers = [dashboard , favorites]
+    }
 }

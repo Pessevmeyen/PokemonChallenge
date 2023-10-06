@@ -51,11 +51,20 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 extension SceneDelegate {
     func setInitialController(with window: UIWindow?) {
-        let storyboard = UIStoryboard(name: "MainTabBar", bundle: nil)
-        let initialViewController = storyboard.instantiateInitialViewController()
-        guard let window else { return }
-        window.rootViewController = initialViewController
-        window.makeKeyAndVisible()
+        let dashboardStoryboard = UIStoryboard(name: "Dashboard", bundle: nil)
+        let dashboard = dashboardStoryboard.instantiateInitialViewController()!
+
+        let favoritesStoryboard = UIStoryboard(name: "Favorites", bundle: nil)
+        let favorites = favoritesStoryboard.instantiateInitialViewController()!
+
+        let tabBarController = window?.rootViewController as! UITabBarController
+        tabBarController.viewControllers = [dashboard, favorites]
+
+//        let storyboard = UIStoryboard(name: "MainTabBar", bundle: nil)
+//        let initialViewController = storyboard.instantiateInitialViewController()
+//        guard let window else { return }
+//        window.rootViewController = initialViewController
+//        window.makeKeyAndVisible()
     }
 }
 

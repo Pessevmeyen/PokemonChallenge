@@ -30,7 +30,7 @@ final class FavoritesViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "adasdad"
+        view.backgroundColor = .white
     }
     
     // MARK: Setup
