@@ -1,1 +1,2 @@
-
+APP_NAME = Pokemon
+BUNDLE_ID = com.furkan.pokemonChallenge
