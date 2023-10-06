@@ -27,6 +27,11 @@ final class DashboardViewController: UIViewController {
         super.init(coder: aDecoder)
         setup()
     }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        title = "adasdad"
+    }
     
     // MARK: Setup
     

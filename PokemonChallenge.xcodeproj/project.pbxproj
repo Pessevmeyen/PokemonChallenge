@@ -43,6 +43,8 @@
 		19B5A6A92AD075210063E1CD /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = 19B5A6A82AD075210063E1CD /* SDWebImage */; };
 		19B5A6AB2AD075210063E1CD /* SDWebImageMapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 19B5A6AA2AD075210063E1CD /* SDWebImageMapKit */; };
 		19B5A6B42AD07C100063E1CD /* API in Resources */ = {isa = PBXBuildFile; fileRef = 19B5A6A62AD072ED0063E1CD /* API */; };
+		19B5A6B72AD07E320063E1CD /* MainTabBarViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B5A6B62AD07E320063E1CD /* MainTabBarViewController.swift */; };
+		19B5A6B92AD07EA00063E1CD /* MainTabBar.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 19B5A6B82AD07EA00063E1CD /* MainTabBar.storyboard */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -103,6 +105,8 @@
 		195153DB2ACF7D3E00677A97 /* FavoritesViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewControllerTests.swift; sourceTree = "<group>"; };
 		19B5A6A32AD0706B0063E1CD /* Extensions */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Extensions; sourceTree = "<group>"; };
 		19B5A6A62AD072ED0063E1CD /* API */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = API; sourceTree = "<group>"; };
+		19B5A6B62AD07E320063E1CD /* MainTabBarViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabBarViewController.swift; sourceTree = "<group>"; };
+		19B5A6B82AD07EA00063E1CD /* MainTabBar.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = MainTabBar.storyboard; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -204,6 +208,7 @@
 				195153A92ACF779200677A97 /* Favorites */,
 				195153A82ACF777900677A97 /* CardDetails */,
 				195153A72ACF776C00677A97 /* Dashboard */,
+				19B5A6B52AD07DBE0063E1CD /* MainTabBar */,
 			);
 			path = Scenes;
 			sourceTree = "<group>";
@@ -272,6 +277,15 @@
 				195153DB2ACF7D3E00677A97 /* FavoritesViewControllerTests.swift */,
 			);
 			path = Favorites;
+			sourceTree = "<group>";
+		};
+		19B5A6B52AD07DBE0063E1CD /* MainTabBar */ = {
+			isa = PBXGroup;
+			children = (
+				19B5A6B62AD07E320063E1CD /* MainTabBarViewController.swift */,
+				19B5A6B82AD07EA00063E1CD /* MainTabBar.storyboard */,
+			);
+			path = MainTabBar;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -385,6 +399,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				19B5A6B92AD07EA00063E1CD /* MainTabBar.storyboard in Resources */,
 				19B5A6B42AD07C100063E1CD /* API in Resources */,
 				195153BF2ACF782C00677A97 /* CardDetails.storyboard in Resources */,
 				195153802ACF772900677A97 /* LaunchScreen.storyboard in Resources */,
@@ -420,6 +435,7 @@
 				195153782ACF772800677A97 /* ViewController.swift in Sources */,
 				195153CF2ACF783800677A97 /* FavoritesPresenter.swift in Sources */,
 				195153C22ACF782C00677A97 /* CardDetailsInteractor.swift in Sources */,
+				19B5A6B72AD07E320063E1CD /* MainTabBarViewController.swift in Sources */,
 				195153C02ACF782C00677A97 /* CardDetailsViewController.swift in Sources */,
 				195153C12ACF782C00677A97 /* CardDetailsPresenter.swift in Sources */,
 				195153D22ACF783800677A97 /* FavoritesWorker.swift in Sources */,
@@ -624,7 +640,7 @@
 				INFOPLIST_FILE = PokemonChallenge/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIMainStoryboardFile = MainTabBar;
 				INFOPLIST_KEY_UIRequiresFullScreen = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -653,7 +669,7 @@
 				INFOPLIST_FILE = PokemonChallenge/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIMainStoryboardFile = MainTabBar;
 				INFOPLIST_KEY_UIRequiresFullScreen = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
