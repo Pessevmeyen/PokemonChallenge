@@ -39,6 +39,7 @@
 		195153D82ACF7D2400677A97 /* DashboardViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153D72ACF7D2400677A97 /* DashboardViewControllerTests.swift */; };
 		195153DA2ACF7D3200677A97 /* CardDetailsViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153D92ACF7D3200677A97 /* CardDetailsViewControllerTests.swift */; };
 		195153DC2ACF7D3E00677A97 /* FavoritesViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153DB2ACF7D3E00677A97 /* FavoritesViewControllerTests.swift */; };
+		19B5A6A42AD0706C0063E1CD /* Extensions in Resources */ = {isa = PBXBuildFile; fileRef = 19B5A6A32AD0706B0063E1CD /* Extensions */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -97,6 +98,7 @@
 		195153D72ACF7D2400677A97 /* DashboardViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewControllerTests.swift; sourceTree = "<group>"; };
 		195153D92ACF7D3200677A97 /* CardDetailsViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardDetailsViewControllerTests.swift; sourceTree = "<group>"; };
 		195153DB2ACF7D3E00677A97 /* FavoritesViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewControllerTests.swift; sourceTree = "<group>"; };
+		19B5A6A32AD0706B0063E1CD /* Extensions */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Extensions; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -127,6 +129,7 @@
 		195153672ACF772800677A97 = {
 			isa = PBXGroup;
 			children = (
+				19B5A6A32AD0706B0063E1CD /* Extensions */,
 				195153A32ACF773B00677A97 /* Configurations */,
 				195153722ACF772800677A97 /* PokemonChallenge */,
 				195153892ACF772900677A97 /* PokemonChallengeTests */,
@@ -373,6 +376,7 @@
 				195153CD2ACF783800677A97 /* Favorites.storyboard in Resources */,
 				1951537D2ACF772900677A97 /* Assets.xcassets in Resources */,
 				1951537B2ACF772800677A97 /* Main.storyboard in Resources */,
+				19B5A6A42AD0706C0063E1CD /* Extensions in Resources */,
 				195153B12ACF781F00677A97 /* Dashboard.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
