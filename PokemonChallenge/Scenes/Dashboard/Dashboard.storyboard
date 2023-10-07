@@ -34,13 +34,31 @@
                                 </collectionViewFlowLayout>
                                 <cells/>
                             </collectionView>
+                            <view hidden="YES" alpha="0.80000000000000004" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="czH-hw-1Vl">
+                                <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                                <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </view>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="nPB-39-kbe">
+                                <rect key="frame" x="167" y="408" width="80" height="80"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="80" id="Gxz-sv-46h"/>
+                                    <constraint firstAttribute="width" constant="80" id="SJb-0i-iRT"/>
+                                </constraints>
+                                <color key="color" systemColor="systemBackgroundColor"/>
+                            </activityIndicatorView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="acR-sl-ate"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="BU9-YE-JWJ" firstAttribute="leading" secondItem="acR-sl-ate" secondAttribute="leading" constant="24" id="5Ns-3R-hfF"/>
                             <constraint firstItem="TiN-2C-sED" firstAttribute="trailing" secondItem="acR-sl-ate" secondAttribute="trailing" constant="-24" id="5fS-e0-N0w"/>
+                            <constraint firstItem="nPB-39-kbe" firstAttribute="centerY" secondItem="chM-je-gA4" secondAttribute="centerY" id="6HB-gy-wO3"/>
+                            <constraint firstItem="czH-hw-1Vl" firstAttribute="trailing" secondItem="acR-sl-ate" secondAttribute="trailing" id="6qh-sl-k4P"/>
+                            <constraint firstItem="nPB-39-kbe" firstAttribute="centerX" secondItem="chM-je-gA4" secondAttribute="centerX" id="N32-sL-p4p"/>
+                            <constraint firstAttribute="bottom" secondItem="czH-hw-1Vl" secondAttribute="bottom" id="XJO-vG-r7Q"/>
                             <constraint firstItem="TiN-2C-sED" firstAttribute="leading" secondItem="acR-sl-ate" secondAttribute="leading" constant="24" id="YRQ-tu-PiD"/>
+                            <constraint firstItem="czH-hw-1Vl" firstAttribute="leading" secondItem="acR-sl-ate" secondAttribute="leading" id="Z9X-Cj-1LQ"/>
+                            <constraint firstItem="czH-hw-1Vl" firstAttribute="top" secondItem="chM-je-gA4" secondAttribute="top" id="afQ-Y6-4ep"/>
                             <constraint firstItem="acR-sl-ate" firstAttribute="bottom" secondItem="BU9-YE-JWJ" secondAttribute="bottom" constant="24" id="bLn-N1-SXN"/>
                             <constraint firstItem="acR-sl-ate" firstAttribute="trailing" secondItem="BU9-YE-JWJ" secondAttribute="trailing" constant="24" id="sYE-y5-9wp"/>
                             <constraint firstItem="BU9-YE-JWJ" firstAttribute="top" secondItem="TiN-2C-sED" secondAttribute="bottom" constant="12" id="uln-zu-oCn"/>
@@ -49,6 +67,8 @@
                     </view>
                     <navigationItem key="navigationItem" id="2aK-42-rOj"/>
                     <connections>
+                        <outlet property="activityIndicator" destination="nPB-39-kbe" id="mOf-5j-AX1"/>
+                        <outlet property="blurView" destination="czH-hw-1Vl" id="Ooe-GA-jJf"/>
                         <outlet property="collectionView" destination="BU9-YE-JWJ" id="noj-KK-nTh"/>
                         <outlet property="searchBar" destination="TiN-2C-sED" id="LGn-cZ-XV2"/>
                     </connections>

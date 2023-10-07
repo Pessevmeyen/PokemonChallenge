@@ -18,3 +18,15 @@ public extension UIViewController {
         view.endEditing(true)
     }
 }
+
+public extension UIViewController {
+    func showAlert(title: String, message: String, action: (() -> Void)? = nil) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(
+            UIAlertAction(title: "Okay", style: .default, handler: { _ in
+            action?()
+        })
+        )
+        present(alert, animated: true, completion: nil)
+    }
+}

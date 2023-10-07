@@ -12,9 +12,16 @@ import Components
 protocol DashboardDisplayLogic: AnyObject {
     func displayFilteredCards(viewModel: Dashboard.Filter.ViewModel)
     func displayCardDetails()
+    func displayError(with message: String)
 }
 
 final class DashboardViewController: UIViewController {
+    @IBOutlet var activityIndicator: UIActivityIndicatorView! {
+        didSet {
+            activityIndicator.hidesWhenStopped = true
+        }
+    }
+
     @IBOutlet var searchBar: UISearchBar! {
         didSet {
             searchBar.delegate = self
@@ -29,6 +36,7 @@ final class DashboardViewController: UIViewController {
             CardCell.registerCell(collectionView.self)
         }
     }
+    @IBOutlet var blurView: UIView!
 
     var interactor: DashboardBusinessLogic?
     var router: (DashboardRoutingLogic & DashboardDataPassing)?
@@ -67,6 +75,10 @@ final class DashboardViewController: UIViewController {
         router.viewController = viewController
         router.dataStore = interactor
     }
+
+    func setBlurryView() {
+        blurView.isHidden = activityIndicator.isHidden
+    }
 }
 
 extension DashboardViewController {
@@ -83,7 +95,12 @@ extension DashboardViewController {
 
 extension DashboardViewController: UISearchBarDelegate {
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
-        interactor?.filterCards(request: .init(searchedHealth: searchText))
+        activityIndicator.startAnimating()
+        setBlurryView()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+            guard let self else { return }
+            interactor?.filterCards(request: .init(searchedHealth: searchText))
+        }
     }
 
     func searchBar(_ searchBar: UISearchBar, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
@@ -114,9 +131,17 @@ extension DashboardViewController: DashboardDisplayLogic {
     func displayFilteredCards(viewModel: Dashboard.Filter.ViewModel) {
         self.viewModel = viewModel
         self.collectionView.reloadData()
+        activityIndicator.stopAnimating()
+        setBlurryView()
     }
 
     func displayCardDetails() {
         router?.routeToDetails()
+    }
+
+    func displayError(with message: String) {
+        activityIndicator.stopAnimating()
+        setBlurryView()
+        showAlert(title: "Error", message: message)
     }
 }
