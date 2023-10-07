@@ -27,6 +27,11 @@ final class FavoritesViewController: UIViewController {
         super.init(coder: aDecoder)
         setup()
     }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .white
+    }
     
     // MARK: Setup
     

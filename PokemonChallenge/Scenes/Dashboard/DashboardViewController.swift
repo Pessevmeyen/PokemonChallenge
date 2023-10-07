@@ -27,6 +27,15 @@ final class DashboardViewController: UIViewController {
         super.init(coder: aDecoder)
         setup()
     }
+
+    override func loadView() {
+        super.loadView()
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .white
+    }
     
     // MARK: Setup
     
