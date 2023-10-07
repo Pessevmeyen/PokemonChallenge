@@ -11,11 +11,15 @@ import UIKit
 public extension CardCell {
     struct ViewModel {
         public let imageURL: String
-        public let cardName: String
+        public let artistName: String?
+        public let pokemonName: String
+        public let health: Int
 
-        public init(imageURL: String, cardName: String) {
+        public init(imageURL: String, artistName: String? = nil, pokemonName: String, health: Int) {
             self.imageURL = imageURL
-            self.cardName = cardName
+            self.artistName = artistName
+            self.pokemonName = pokemonName
+            self.health = health
         }
     }
 }

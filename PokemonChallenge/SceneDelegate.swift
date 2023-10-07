@@ -57,21 +57,24 @@ extension SceneDelegate {
         let favoritesStoryboard = UIStoryboard(name: "Favorites", bundle: nil)
 
         let dashboardViewController = dashboardStoryboard.instantiateInitialViewController() as! DashboardViewController
-        let favoritesViewController = favoritesStoryboard.instantiateInitialViewController() as! FavoritesViewController
-
-        dashboardViewController.navigationController?.topViewController?.title = "Dashboard"
-        dashboardViewController.tabBarItem = UITabBarItem(
+        let dashboardNavigationController = UINavigationController(rootViewController: dashboardViewController)
+        dashboardNavigationController.topViewController?.title = "Dashboard"
+        dashboardNavigationController.tabBarItem = UITabBarItem(
             title: "Dashboard",
             image: UIImage(systemName: "house"),
             selectedImage: UIImage(systemName: "house.fill")
         )
+
+        let favoritesViewController = favoritesStoryboard.instantiateInitialViewController() as! FavoritesViewController
+        let favoritesNavigationController = UINavigationController(rootViewController: favoritesViewController)
+        favoritesNavigationController.topViewController?.title = "Favorites"
         favoritesViewController.tabBarItem = UITabBarItem(
             title: "Favorites",
             image: UIImage(systemName: "heart"),
             selectedImage: UIImage(systemName: "heart.fill")
         )
 
-        mainTabBarController.viewControllers = [dashboardViewController, favoritesViewController]
+        mainTabBarController.viewControllers = [dashboardNavigationController, favoritesNavigationController]
 
         window?.rootViewController = mainTabBarController
         window?.makeKeyAndVisible()

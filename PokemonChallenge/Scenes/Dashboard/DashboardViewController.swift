@@ -11,6 +11,8 @@ import Components
 
 protocol DashboardDisplayLogic: AnyObject {
     func displayCards(viewModel: Dashboard.Cards.ViewModel)
+    func displayFilteredCards(viewModel: Dashboard.Filter.ViewModel)
+    func displayCardDetails()
 }
 
 final class DashboardViewController: UIViewController {
@@ -83,7 +85,13 @@ extension DashboardViewController {
 
 extension DashboardViewController: UISearchBarDelegate {
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
-        // TODO: fetch card after search
+        interactor?.filterCards(request: .init(searchedHealth: searchText))
+    }
+
+    func searchBar(_ searchBar: UISearchBar, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
+        let allowedCharacterSet = CharacterSet(charactersIn: "0123456789")
+        let replacementStringCharacterSet = CharacterSet(charactersIn: text)
+        return allowedCharacterSet.isSuperset(of: replacementStringCharacterSet)
     }
 }
 
@@ -100,7 +108,7 @@ extension DashboardViewController: UICollectionViewDelegate, UICollectionViewDat
     }
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        router?.routeToDetails()
+        interactor?.arrangeRoutable(request: .init(index: indexPath.row))
     }
 }
 
@@ -108,5 +116,14 @@ extension DashboardViewController: DashboardDisplayLogic {
     func displayCards(viewModel: Dashboard.Cards.ViewModel) {
         self.viewModel = viewModel
         collectionView.reloadData()
+    }
+
+    func displayFilteredCards(viewModel: Dashboard.Filter.ViewModel) {
+        self.viewModel?.items = viewModel.items
+        collectionView.reloadData()
+    }
+
+    func displayCardDetails() {
+        router?.routeToDetails()
     }
 }

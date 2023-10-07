@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="nxe-uw-h5I">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
@@ -15,18 +15,58 @@
                     <view key="view" contentMode="scaleToFill" id="chM-je-gA4">
                         <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="AXw-rc-sNN">
+                                <rect key="frame" x="24" y="72" width="366" height="511"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="AXw-rc-sNN" secondAttribute="height" multiplier="245/342" id="DU5-sr-0mH"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3X7-3Q-Jqj">
+                                <rect key="frame" x="24" y="607" width="366" height="21"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                <color key="textColor" systemColor="systemGreenColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GDd-d8-d02">
+                                <rect key="frame" x="24" y="652" width="366" height="21"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                <color key="textColor" systemColor="systemGreenColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="acR-sl-ate"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="GDd-d8-d02" firstAttribute="top" secondItem="3X7-3Q-Jqj" secondAttribute="bottom" constant="24" id="HcD-nq-cbC"/>
+                            <constraint firstItem="AXw-rc-sNN" firstAttribute="leading" secondItem="acR-sl-ate" secondAttribute="leading" constant="24" id="J0C-iJ-XGN"/>
+                            <constraint firstItem="GDd-d8-d02" firstAttribute="leading" secondItem="acR-sl-ate" secondAttribute="leading" constant="24" id="SnZ-Jd-7FL"/>
+                            <constraint firstItem="AXw-rc-sNN" firstAttribute="top" secondItem="acR-sl-ate" secondAttribute="top" constant="24" id="U5Y-66-Uhl"/>
+                            <constraint firstItem="3X7-3Q-Jqj" firstAttribute="top" secondItem="AXw-rc-sNN" secondAttribute="bottom" constant="24" id="Z5G-QD-jsk"/>
+                            <constraint firstItem="acR-sl-ate" firstAttribute="trailing" secondItem="GDd-d8-d02" secondAttribute="trailing" constant="24" id="bA3-xS-svT"/>
+                            <constraint firstItem="acR-sl-ate" firstAttribute="trailing" secondItem="3X7-3Q-Jqj" secondAttribute="trailing" constant="24" id="kHV-P8-oWz"/>
+                            <constraint firstItem="3X7-3Q-Jqj" firstAttribute="leading" secondItem="acR-sl-ate" secondAttribute="leading" constant="24" id="m6D-tV-ZDV"/>
+                            <constraint firstItem="acR-sl-ate" firstAttribute="trailing" secondItem="AXw-rc-sNN" secondAttribute="trailing" constant="24" id="u3z-N0-Ipc"/>
+                        </constraints>
                     </view>
+                    <navigationItem key="navigationItem" id="ZoJ-Co-RU4"/>
+                    <connections>
+                        <outlet property="artistName" destination="3X7-3Q-Jqj" id="fhG-5R-fpJ"/>
+                        <outlet property="imageView" destination="AXw-rc-sNN" id="lO3-TG-dVD"/>
+                        <outlet property="pokemonName" destination="GDd-d8-d02" id="ogV-pe-Lwh"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="cZo-gs-e4f" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="107" y="28"/>
+            <point key="canvasLocation" x="1015.9420289855074" y="27.455357142857142"/>
         </scene>
     </scenes>
     <resources>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

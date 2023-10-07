@@ -6,13 +6,18 @@
 //
 
 import UIKit
+import SDWebImage
 
 protocol CardDetailsDisplayLogic: AnyObject {
-    
+    func displayUIElements(viewModel: CardDetails.Fetch.ViewModel)
 }
 
 final class CardDetailsViewController: UIViewController {
-    
+
+    @IBOutlet var imageView: UIImageView!
+    @IBOutlet var artistName: UILabel!
+    @IBOutlet var pokemonName: UILabel!
+
     var interactor: CardDetailsBusinessLogic?
     var router: (CardDetailsRoutingLogic & CardDetailsDataPassing)?
     
@@ -26,6 +31,11 @@ final class CardDetailsViewController: UIViewController {
     required init?(coder aDecoder: NSCoder) {
         super.init(coder: aDecoder)
         setup()
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        interactor?.fetchUIElements()
     }
     
     // MARK: Setup
@@ -45,5 +55,9 @@ final class CardDetailsViewController: UIViewController {
 }
 
 extension CardDetailsViewController: CardDetailsDisplayLogic {
-    
+    func displayUIElements(viewModel: CardDetails.Fetch.ViewModel) {
+        imageView.sd_setImage(with: URL(string: viewModel.imageURL))
+        artistName.text = viewModel.artistName
+        pokemonName.text = viewModel.pokemonName
+    }
 }
