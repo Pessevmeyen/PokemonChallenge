@@ -24,10 +24,8 @@ public class CardCell: UICollectionViewCell {
     }
 
     public func setCell(viewModel: CardCell.ViewModel) {
-        imageView.sd_setImage(with: URL(string: viewModel.imageURL)) { imageView, error, cacheType, url in
-            print("calisti")
-        }
-        cardName.text = viewModel.cardName
+        imageView.sd_setImage(with: URL(string: viewModel.imageURL))
+        cardName.text = viewModel.pokemonName
     }
 }
 

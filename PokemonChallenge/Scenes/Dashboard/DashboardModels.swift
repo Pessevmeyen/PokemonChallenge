@@ -12,19 +12,39 @@ import Components
 enum Dashboard {
     
     enum Cards {
-        
-        struct Request {
-            
-        }
+        struct Request {}
         
         struct Response {
-            
-        }
-        
-        struct ViewModel {
             let items: [CardCell.ViewModel]
         }
         
+        struct ViewModel {
+            var items: [CardCell.ViewModel]
+        }
+    }
+
+    enum Filter {
+        struct Request {
+            let searchedHealth: String?
+        }
+
+        struct Response {
+            let items: [CardCell.ViewModel]
+        }
+
+        struct ViewModel {
+            let items: [CardCell.ViewModel]
+        }
+    }
+
+    enum RouteToDetail {
+        struct Request {
+            let index: Int
+        }
+
+        struct Response {}
+
+        struct ViewModel {}
     }
     
 }

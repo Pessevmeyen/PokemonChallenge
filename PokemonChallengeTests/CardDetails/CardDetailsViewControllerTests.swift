@@ -6,7 +6,23 @@
 //
 
 import XCTest
+import Pokemon
+@testable import Extensions
 
 final class CardDetailsViewControllerTests: XCTestCase {
+    var viewController: CardDetailsViewController!
 
+    override func setUp() {
+        super.setUp()
+        viewController = UIApplication.getViewController(in: .main)
+        viewController.loadView()
+        viewController.viewDidLoad()
+    }
+
+    func testViewDidLoad() {
+        // Given
+        // Then
+        // When
+        XCTAssertEqual(viewController.title, "")
+    }
 }

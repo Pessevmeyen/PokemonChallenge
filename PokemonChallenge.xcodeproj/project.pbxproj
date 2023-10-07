@@ -228,8 +228,8 @@
 			children = (
 				195153AA2ACF781F00677A97 /* Dashboard.storyboard */,
 				195153AB2ACF781F00677A97 /* DashboardViewController.swift */,
-				195153AC2ACF781F00677A97 /* DashboardPresenter.swift */,
 				195153AD2ACF781F00677A97 /* DashboardInteractor.swift */,
+				195153AC2ACF781F00677A97 /* DashboardPresenter.swift */,
 				195153AE2ACF781F00677A97 /* DashboardModels.swift */,
 				195153AF2ACF781F00677A97 /* DashboardWorker.swift */,
 				195153B02ACF781F00677A97 /* DashboardRouter.swift */,
@@ -242,8 +242,8 @@
 			children = (
 				195153B82ACF782C00677A97 /* CardDetails.storyboard */,
 				195153B92ACF782C00677A97 /* CardDetailsViewController.swift */,
-				195153BA2ACF782C00677A97 /* CardDetailsPresenter.swift */,
 				195153BB2ACF782C00677A97 /* CardDetailsInteractor.swift */,
+				195153BA2ACF782C00677A97 /* CardDetailsPresenter.swift */,
 				195153BC2ACF782C00677A97 /* CardDetailsModels.swift */,
 				195153BD2ACF782C00677A97 /* CardDetailsWorker.swift */,
 				195153BE2ACF782C00677A97 /* CardDetailsRouter.swift */,
@@ -256,8 +256,8 @@
 			children = (
 				195153C62ACF783800677A97 /* Favorites.storyboard */,
 				195153C72ACF783800677A97 /* FavoritesViewController.swift */,
-				195153C82ACF783800677A97 /* FavoritesPresenter.swift */,
 				195153C92ACF783800677A97 /* FavoritesInteractor.swift */,
+				195153C82ACF783800677A97 /* FavoritesPresenter.swift */,
 				195153CA2ACF783800677A97 /* FavoritesModels.swift */,
 				195153CB2ACF783800677A97 /* FavoritesWorker.swift */,
 				195153CC2ACF783800677A97 /* FavoritesRouter.swift */,
@@ -723,7 +723,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PokemonChallenge.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PokemonChallenge";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pokemon Test.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Pokemon Test";
 			};
 			name = Development;
 		};
@@ -732,6 +732,7 @@
 			baseConfigurationReference = 195153A52ACF775800677A97 /* Production.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				APP_NAME = Pokemon;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -744,7 +745,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PokemonChallenge.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PokemonChallenge";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pokemon Test.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Pokemon Test";
 			};
 			name = Production;
 		};
