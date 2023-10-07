@@ -8,10 +8,10 @@
 import Foundation
 
 public class ResponseError {
-    public var code: String?
+    public var code: Int?
     public var message: String?
 
-    public init(code: String, message: String) {
+    public init(code: Int, message: String) {
         self.code = code
         self.message = message
     }

@@ -48,8 +48,9 @@ final class DashboardInteractor: DashboardBusinessLogic, DashboardDataStore {
                 cardModels = filteredCards
             }
             presenter?.presentFilteredCards(response: .init(items: filteredCards ?? []))
-        } failure: { error in
-            print(error)
+        } failure: { [weak self] error in
+            guard let self else { return }
+            presenter?.presentError(with: error.message ?? "")
         }
     }
 

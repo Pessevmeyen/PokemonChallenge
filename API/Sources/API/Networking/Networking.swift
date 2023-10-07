@@ -33,11 +33,12 @@ public class NetworkingManager {
                         success(pokemonData)
                     }
                 } catch {
+                    failure(ResponseError.init(code: 0, message: error.localizedDescription))
                     print("Error Decoding: \(error)")
                 }
             case let .failure(error):
                 print("Error: \(error)")
-                let errorBlock = ResponseError(code: "", message: "")
+                let errorBlock = ResponseError(code: error.responseCode ?? 0, message: error.localizedDescription)
                 failure(errorBlock)
             }
         }
