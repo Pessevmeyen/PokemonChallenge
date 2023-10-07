@@ -10,7 +10,6 @@ import Extensions
 import Components
 
 protocol DashboardDisplayLogic: AnyObject {
-    func displayCards(viewModel: Dashboard.Cards.ViewModel)
     func displayFilteredCards(viewModel: Dashboard.Filter.ViewModel)
     func displayCardDetails()
 }
@@ -33,7 +32,7 @@ final class DashboardViewController: UIViewController {
 
     var interactor: DashboardBusinessLogic?
     var router: (DashboardRoutingLogic & DashboardDataPassing)?
-    var viewModel: Dashboard.Cards.ViewModel?
+    var viewModel: Dashboard.Filter.ViewModel?
     
     // MARK: Object lifecycle
     
@@ -51,7 +50,6 @@ final class DashboardViewController: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = .white
         setDismissKeyboard()
-        interactor?.fetchCards()
         collectionView.setCollectionViewLayout(setGridLayout(), animated: true)
     }
     
@@ -97,12 +95,12 @@ extension DashboardViewController: UISearchBarDelegate {
 
 extension DashboardViewController: UICollectionViewDelegate, UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return viewModel?.items.count ?? 0
+        return viewModel?.items?.count ?? 0
     }
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell: CardCell = collectionView.dequeueCell(indexPath: indexPath)
-        guard let model = viewModel?.items[indexPath.row] else { return UICollectionViewCell() }
+        guard let model = viewModel?.items?[indexPath.row] else { return UICollectionViewCell() }
         cell.setCell(viewModel: model)
         return cell
     }
@@ -113,14 +111,9 @@ extension DashboardViewController: UICollectionViewDelegate, UICollectionViewDat
 }
 
 extension DashboardViewController: DashboardDisplayLogic {
-    func displayCards(viewModel: Dashboard.Cards.ViewModel) {
-        self.viewModel = viewModel
-        collectionView.reloadData()
-    }
-
     func displayFilteredCards(viewModel: Dashboard.Filter.ViewModel) {
-        self.viewModel?.items = viewModel.items
-        collectionView.reloadData()
+        self.viewModel = viewModel
+        self.collectionView.reloadData()
     }
 
     func displayCardDetails() {

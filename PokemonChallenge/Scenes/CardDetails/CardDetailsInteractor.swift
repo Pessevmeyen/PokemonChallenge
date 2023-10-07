@@ -25,7 +25,7 @@ final class CardDetailsInteractor: CardDetailsBusinessLogic, CardDetailsDataStor
     func fetchUIElements() {
         presenter?.presentUIElements(
             response: .init(
-                imageURL: cardModel?.imageURL ?? "",
+                imageURL: cardModel?.imageURLWithHighResolution ?? "",
                 artistName: cardModel?.artistName ?? "",
                 pokemonName: cardModel?.pokemonName ?? ""
             )
