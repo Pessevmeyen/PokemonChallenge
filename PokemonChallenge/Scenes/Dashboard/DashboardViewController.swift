@@ -6,13 +6,20 @@
 //
 
 import UIKit
+import Extensions
 
 protocol DashboardDisplayLogic: AnyObject {
     
 }
 
 final class DashboardViewController: UIViewController {
-    
+    @IBOutlet var searchBar: UISearchBar! {
+        didSet {
+            searchBar.delegate = self
+            searchBar.placeholder = "Search Health Point"
+        }
+    }
+
     var interactor: DashboardBusinessLogic?
     var router: (DashboardRoutingLogic & DashboardDataPassing)?
     
@@ -35,6 +42,7 @@ final class DashboardViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
+        setDismissKeyboard()
     }
     
     // MARK: Setup
@@ -53,6 +61,12 @@ final class DashboardViewController: UIViewController {
     }
 }
 
+extension DashboardViewController: UISearchBarDelegate {
+    func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
+        // TODO: fetch card after search
+    }
+}
+
 extension DashboardViewController: DashboardDisplayLogic {
-    
+
 }
