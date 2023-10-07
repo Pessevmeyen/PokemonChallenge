@@ -45,6 +45,8 @@
 		19B5A6B42AD07C100063E1CD /* API in Resources */ = {isa = PBXBuildFile; fileRef = 19B5A6A62AD072ED0063E1CD /* API */; };
 		19B5A6B72AD07E320063E1CD /* MainTabBarViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B5A6B62AD07E320063E1CD /* MainTabBarViewController.swift */; };
 		19B5A6B92AD07EA00063E1CD /* MainTabBar.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 19B5A6B82AD07EA00063E1CD /* MainTabBar.storyboard */; };
+		19B5A6BC2AD0F17F0063E1CD /* API in Frameworks */ = {isa = PBXBuildFile; productRef = 19B5A6BB2AD0F17F0063E1CD /* API */; };
+		19B5A6BE2AD0F17F0063E1CD /* Extensions in Frameworks */ = {isa = PBXBuildFile; productRef = 19B5A6BD2AD0F17F0063E1CD /* Extensions */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -114,7 +116,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				19B5A6BC2AD0F17F0063E1CD /* API in Frameworks */,
 				19B5A6AB2AD075210063E1CD /* SDWebImageMapKit in Frameworks */,
+				19B5A6BE2AD0F17F0063E1CD /* Extensions in Frameworks */,
 				19B5A6A92AD075210063E1CD /* SDWebImage in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -146,6 +150,7 @@
 				195153892ACF772900677A97 /* PokemonChallengeTests */,
 				195153932ACF772900677A97 /* PokemonChallengeUITests */,
 				195153712ACF772800677A97 /* Products */,
+				19B5A6BA2AD0F17F0063E1CD /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -288,6 +293,13 @@
 			path = MainTabBar;
 			sourceTree = "<group>";
 		};
+		19B5A6BA2AD0F17F0063E1CD /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -307,6 +319,8 @@
 			packageProductDependencies = (
 				19B5A6A82AD075210063E1CD /* SDWebImage */,
 				19B5A6AA2AD075210063E1CD /* SDWebImageMapKit */,
+				19B5A6BB2AD0F17F0063E1CD /* API */,
+				19B5A6BD2AD0F17F0063E1CD /* Extensions */,
 			);
 			productName = PokemonChallenge;
 			productReference = 195153702ACF772800677A97 /* Pokemon Test.app */;
@@ -827,6 +841,14 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 19B5A6A72AD075210063E1CD /* XCRemoteSwiftPackageReference "SDWebImage" */;
 			productName = SDWebImageMapKit;
+		};
+		19B5A6BB2AD0F17F0063E1CD /* API */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = API;
+		};
+		19B5A6BD2AD0F17F0063E1CD /* Extensions */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Extensions;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
