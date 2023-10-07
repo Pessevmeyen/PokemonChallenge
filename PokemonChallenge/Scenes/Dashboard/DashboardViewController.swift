@@ -7,9 +7,10 @@
 
 import UIKit
 import Extensions
+import Components
 
 protocol DashboardDisplayLogic: AnyObject {
-    
+    func displayCards(viewModel: Dashboard.Cards.ViewModel)
 }
 
 final class DashboardViewController: UIViewController {
@@ -20,8 +21,17 @@ final class DashboardViewController: UIViewController {
         }
     }
 
+    @IBOutlet var collectionView: UICollectionView! {
+        didSet {
+            collectionView.delegate = self
+            collectionView.dataSource = self
+            CardCell.registerCell(collectionView.self)
+        }
+    }
+
     var interactor: DashboardBusinessLogic?
     var router: (DashboardRoutingLogic & DashboardDataPassing)?
+    var viewModel: Dashboard.Cards.ViewModel?
     
     // MARK: Object lifecycle
     
@@ -35,14 +45,12 @@ final class DashboardViewController: UIViewController {
         setup()
     }
 
-    override func loadView() {
-        super.loadView()
-    }
-
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
         setDismissKeyboard()
+        interactor?.fetchCards()
+        collectionView.setCollectionViewLayout(setGridLayout(), animated: true)
     }
     
     // MARK: Setup
@@ -61,12 +69,44 @@ final class DashboardViewController: UIViewController {
     }
 }
 
+extension DashboardViewController {
+    private func setGridLayout() -> UICollectionViewFlowLayout {
+        let gridLayout = UICollectionViewFlowLayout()
+        gridLayout.scrollDirection = .vertical
+        gridLayout.itemSize = CGSize(width: (view.frame.size.width / 3) + 29, height: (view.frame.size.height / 3))
+        gridLayout.minimumLineSpacing = 5
+        gridLayout.minimumInteritemSpacing = 1
+        collectionView.setCollectionViewLayout(gridLayout, animated: true)
+        return gridLayout
+    }
+}
+
 extension DashboardViewController: UISearchBarDelegate {
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
         // TODO: fetch card after search
     }
 }
 
-extension DashboardViewController: DashboardDisplayLogic {
+extension DashboardViewController: UICollectionViewDelegate, UICollectionViewDataSource {
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return viewModel?.items.count ?? 0
+    }
 
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell: CardCell = collectionView.dequeueCell(indexPath: indexPath)
+        guard let model = viewModel?.items[indexPath.row] else { return UICollectionViewCell() }
+        cell.setCell(viewModel: model)
+        return cell
+    }
+
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        router?.routeToDetails()
+    }
+}
+
+extension DashboardViewController: DashboardDisplayLogic {
+    func displayCards(viewModel: Dashboard.Cards.ViewModel) {
+        self.viewModel = viewModel
+        collectionView.reloadData()
+    }
 }

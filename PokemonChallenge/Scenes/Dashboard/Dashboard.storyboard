@@ -23,17 +23,33 @@
                                     <outlet property="delegate" destination="nxe-uw-h5I" id="aXh-2u-CUN"/>
                                 </connections>
                             </searchBar>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="BU9-YE-JWJ">
+                                <rect key="frame" x="24" y="140" width="366" height="698"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="5dB-8x-AXQ">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells/>
+                            </collectionView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="acR-sl-ate"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="BU9-YE-JWJ" firstAttribute="leading" secondItem="acR-sl-ate" secondAttribute="leading" constant="24" id="5Ns-3R-hfF"/>
                             <constraint firstItem="TiN-2C-sED" firstAttribute="trailing" secondItem="acR-sl-ate" secondAttribute="trailing" constant="-24" id="5fS-e0-N0w"/>
                             <constraint firstItem="TiN-2C-sED" firstAttribute="leading" secondItem="acR-sl-ate" secondAttribute="leading" constant="24" id="YRQ-tu-PiD"/>
+                            <constraint firstItem="acR-sl-ate" firstAttribute="bottom" secondItem="BU9-YE-JWJ" secondAttribute="bottom" constant="24" id="bLn-N1-SXN"/>
+                            <constraint firstItem="acR-sl-ate" firstAttribute="trailing" secondItem="BU9-YE-JWJ" secondAttribute="trailing" constant="24" id="sYE-y5-9wp"/>
+                            <constraint firstItem="BU9-YE-JWJ" firstAttribute="top" secondItem="TiN-2C-sED" secondAttribute="bottom" constant="12" id="uln-zu-oCn"/>
                             <constraint firstItem="TiN-2C-sED" firstAttribute="top" secondItem="acR-sl-ate" secondAttribute="top" constant="24" id="y01-zj-HKW"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="2aK-42-rOj"/>
                     <connections>
+                        <outlet property="collectionView" destination="BU9-YE-JWJ" id="noj-KK-nTh"/>
                         <outlet property="searchBar" destination="TiN-2C-sED" id="LGn-cZ-XV2"/>
                     </connections>
                 </viewController>

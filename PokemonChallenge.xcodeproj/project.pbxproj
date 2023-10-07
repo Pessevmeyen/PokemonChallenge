@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		19186FDE2AD158D7003147F9 /* Components in Resources */ = {isa = PBXBuildFile; fileRef = 19186FDD2AD1572C003147F9 /* Components */; };
+		19186FE02AD15966003147F9 /* Components in Frameworks */ = {isa = PBXBuildFile; productRef = 19186FDF2AD15966003147F9 /* Components */; };
 		195153742ACF772800677A97 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153732ACF772800677A97 /* AppDelegate.swift */; };
 		195153762ACF772800677A97 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153752ACF772800677A97 /* SceneDelegate.swift */; };
 		195153782ACF772800677A97 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153772ACF772800677A97 /* ViewController.swift */; };
@@ -67,6 +69,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		19186FDD2AD1572C003147F9 /* Components */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Components; sourceTree = "<group>"; };
 		195153702ACF772800677A97 /* Pokemon Test.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Pokemon Test.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		195153732ACF772800677A97 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		195153752ACF772800677A97 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -119,6 +122,7 @@
 				19B5A6BC2AD0F17F0063E1CD /* API in Frameworks */,
 				19B5A6AB2AD075210063E1CD /* SDWebImageMapKit in Frameworks */,
 				19B5A6BE2AD0F17F0063E1CD /* Extensions in Frameworks */,
+				19186FE02AD15966003147F9 /* Components in Frameworks */,
 				19B5A6A92AD075210063E1CD /* SDWebImage in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -145,6 +149,7 @@
 			children = (
 				19B5A6A62AD072ED0063E1CD /* API */,
 				19B5A6A32AD0706B0063E1CD /* Extensions */,
+				19186FDD2AD1572C003147F9 /* Components */,
 				195153A32ACF773B00677A97 /* Configurations */,
 				195153722ACF772800677A97 /* PokemonChallenge */,
 				195153892ACF772900677A97 /* PokemonChallengeTests */,
@@ -321,6 +326,7 @@
 				19B5A6AA2AD075210063E1CD /* SDWebImageMapKit */,
 				19B5A6BB2AD0F17F0063E1CD /* API */,
 				19B5A6BD2AD0F17F0063E1CD /* Extensions */,
+				19186FDF2AD15966003147F9 /* Components */,
 			);
 			productName = PokemonChallenge;
 			productReference = 195153702ACF772800677A97 /* Pokemon Test.app */;
@@ -413,6 +419,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				19186FDE2AD158D7003147F9 /* Components in Resources */,
 				19B5A6B92AD07EA00063E1CD /* MainTabBar.storyboard in Resources */,
 				19B5A6B42AD07C100063E1CD /* API in Resources */,
 				195153BF2ACF782C00677A97 /* CardDetails.storyboard in Resources */,
@@ -832,6 +839,10 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		19186FDF2AD15966003147F9 /* Components */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Components;
+		};
 		19B5A6A82AD075210063E1CD /* SDWebImage */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 19B5A6A72AD075210063E1CD /* XCRemoteSwiftPackageReference "SDWebImage" */;

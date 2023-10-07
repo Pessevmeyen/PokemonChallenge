@@ -6,9 +6,10 @@
 //
 
 import Foundation
+import UIKit
 
 protocol DashboardRoutingLogic: AnyObject {
-    
+    func routeToDetails()
 }
 
 protocol DashboardDataPassing: AnyObject {
@@ -19,5 +20,9 @@ final class DashboardRouter: DashboardRoutingLogic, DashboardDataPassing {
     
     weak var viewController: DashboardViewController?
     var dataStore: DashboardDataStore?
-    
+
+    func routeToDetails() {
+        let controller: CardDetailsViewController = UIApplication.getViewController()
+        viewController?.present(controller, animated: true)
+    }
 }
