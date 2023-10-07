@@ -6,11 +6,12 @@
 //
 
 import Foundation
+import Components
 
 // swiftlint:disable nesting
 enum Dashboard {
     
-    enum Case {
+    enum Cards {
         
         struct Request {
             
@@ -21,7 +22,7 @@ enum Dashboard {
         }
         
         struct ViewModel {
-            
+            let items: [CardCell.ViewModel]
         }
         
     }

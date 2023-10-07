@@ -22,8 +22,7 @@ final class DashboardRouter: DashboardRoutingLogic, DashboardDataPassing {
     var dataStore: DashboardDataStore?
 
     func routeToDetails() {
-        let storyboard = UIStoryboard(name: "CardDetails", bundle: nil)
-        let controller = storyboard.instantiateViewController(identifier: "CardDetailsViewController")
-        viewController?.navigationController?.pushViewController(controller, animated: true)
+        let controller: CardDetailsViewController = UIApplication.getViewController()
+        viewController?.present(controller, animated: true)
     }
 }

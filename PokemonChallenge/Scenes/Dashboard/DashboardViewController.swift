@@ -7,9 +7,10 @@
 
 import UIKit
 import Extensions
+import Components
 
 protocol DashboardDisplayLogic: AnyObject {
-    
+    func displayCards(viewModel: Dashboard.Cards.ViewModel)
 }
 
 final class DashboardViewController: UIViewController {
@@ -24,19 +25,13 @@ final class DashboardViewController: UIViewController {
         didSet {
             collectionView.delegate = self
             collectionView.dataSource = self
-            collectionView.registerCell(cellType: DashboardCell.self)
-//            collectionView.register(
-//                UINib(
-//                    nibName: "DashboardCell",
-//                    bundle: .main
-//                ),
-//                forCellWithReuseIdentifier: "DashboardCell"
-//            )
+            CardCell.registerCell(collectionView.self)
         }
     }
 
     var interactor: DashboardBusinessLogic?
     var router: (DashboardRoutingLogic & DashboardDataPassing)?
+    var viewModel: Dashboard.Cards.ViewModel?
     
     // MARK: Object lifecycle
     
@@ -50,14 +45,12 @@ final class DashboardViewController: UIViewController {
         setup()
     }
 
-    override func loadView() {
-        super.loadView()
-    }
-
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
         setDismissKeyboard()
+        interactor?.fetchCards()
+        collectionView.setCollectionViewLayout(setGridLayout(), animated: true)
     }
     
     // MARK: Setup
@@ -76,6 +69,18 @@ final class DashboardViewController: UIViewController {
     }
 }
 
+extension DashboardViewController {
+    private func setGridLayout() -> UICollectionViewFlowLayout {
+        let gridLayout = UICollectionViewFlowLayout()
+        gridLayout.scrollDirection = .vertical
+        gridLayout.itemSize = CGSize(width: (view.frame.size.width / 3) + 29, height: (view.frame.size.height / 3))
+        gridLayout.minimumLineSpacing = 5
+        gridLayout.minimumInteritemSpacing = 1
+        collectionView.setCollectionViewLayout(gridLayout, animated: true)
+        return gridLayout
+    }
+}
+
 extension DashboardViewController: UISearchBarDelegate {
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
         // TODO: fetch card after search
@@ -84,23 +89,13 @@ extension DashboardViewController: UISearchBarDelegate {
 
 extension DashboardViewController: UICollectionViewDelegate, UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 22
+        return viewModel?.items.count ?? 0
     }
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(for: indexPath, cellType: DashboardCell.self)
-//        guard let cell = collectionView.dequeueReusableCell(
-//            withReuseIdentifier: "DashboardCell",
-//            for: indexPath
-//        ) as? DashboardCell else {
-//            return UICollectionViewCell()
-//        }
-        cell.setCell(
-            viewModel: .init(
-                image: UIImage(systemName: "heart") ?? UIImage(),
-                cardName: "Balpazar"
-            )
-        )
+        let cell: CardCell = collectionView.dequeueCell(indexPath: indexPath)
+        guard let model = viewModel?.items[indexPath.row] else { return UICollectionViewCell() }
+        cell.setCell(viewModel: model)
         return cell
     }
 
@@ -109,61 +104,9 @@ extension DashboardViewController: UICollectionViewDelegate, UICollectionViewDat
     }
 }
 
-extension DashboardViewController: UICollectionViewDelegateFlowLayout {
-    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
-        return 10.0
-    }
-
-    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
-        return 10.0
-    }
-
-    func collectionView(
-        _ collectionView: UICollectionView,
-        layout collectionViewLayout: UICollectionViewLayout,
-        sizeForItemAt indexPath: IndexPath
-    ) -> CGSize {
-        return CGSize(width: 100, height: 100)
-    }
-}
-
 extension DashboardViewController: DashboardDisplayLogic {
-
-}
-
-extension UICollectionReusableView: ReusableCell { }
-
-extension UICollectionView {
-
-    final func registerCell<T: UICollectionViewCell>(cellType: T.Type){
-        self.register(cellType.self, forCellWithReuseIdentifier: cellType.defaultIdentifier)
-    }
-
-    final func dequeueReusableCell<T: UICollectionViewCell>(for indexPath: IndexPath, cellType: T.Type) -> T {
-        let bareCell = self.dequeueReusableCell(withReuseIdentifier: cellType.defaultIdentifier, for: indexPath)
-        guard let cell = bareCell as? T else {
-            fatalError(
-                "Failed to dequeue a cell with identifier \(cellType.defaultIdentifier) matching type \(cellType.self)."
-            )
-        }
-        return cell
-    }
-}
-
-protocol ReusableCell: NSObjectProtocol {
-    static var defaultIdentifier: String { get }
-}
-
-extension ReusableCell where Self: UICollectionReusableView {
-
-    static var defaultIdentifier: String {
-        return String(describing: self)
-    }
-}
-
-extension ReusableCell where Self: UITableViewCell {
-
-    static var defaultIdentifier: String {
-        return String(describing: self)
+    func displayCards(viewModel: Dashboard.Cards.ViewModel) {
+        self.viewModel = viewModel
+        collectionView.reloadData()
     }
 }

@@ -7,8 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		19186FDB2AD0F7D6003147F9 /* DashboardCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19186FD92AD0F7D6003147F9 /* DashboardCell.swift */; };
-		19186FDC2AD0F7D6003147F9 /* DashboardCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 19186FDA2AD0F7D6003147F9 /* DashboardCell.xib */; };
+		19186FDE2AD158D7003147F9 /* Components in Resources */ = {isa = PBXBuildFile; fileRef = 19186FDD2AD1572C003147F9 /* Components */; };
+		19186FE02AD15966003147F9 /* Components in Frameworks */ = {isa = PBXBuildFile; productRef = 19186FDF2AD15966003147F9 /* Components */; };
 		195153742ACF772800677A97 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153732ACF772800677A97 /* AppDelegate.swift */; };
 		195153762ACF772800677A97 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153752ACF772800677A97 /* SceneDelegate.swift */; };
 		195153782ACF772800677A97 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153772ACF772800677A97 /* ViewController.swift */; };
@@ -69,8 +69,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		19186FD92AD0F7D6003147F9 /* DashboardCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardCell.swift; sourceTree = "<group>"; };
-		19186FDA2AD0F7D6003147F9 /* DashboardCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DashboardCell.xib; sourceTree = "<group>"; };
+		19186FDD2AD1572C003147F9 /* Components */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Components; sourceTree = "<group>"; };
 		195153702ACF772800677A97 /* Pokemon Test.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Pokemon Test.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		195153732ACF772800677A97 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		195153752ACF772800677A97 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -123,6 +122,7 @@
 				19B5A6BC2AD0F17F0063E1CD /* API in Frameworks */,
 				19B5A6AB2AD075210063E1CD /* SDWebImageMapKit in Frameworks */,
 				19B5A6BE2AD0F17F0063E1CD /* Extensions in Frameworks */,
+				19186FE02AD15966003147F9 /* Components in Frameworks */,
 				19B5A6A92AD075210063E1CD /* SDWebImage in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -144,20 +144,12 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		19186FD82AD0F7C1003147F9 /* DashboardCell */ = {
-			isa = PBXGroup;
-			children = (
-				19186FD92AD0F7D6003147F9 /* DashboardCell.swift */,
-				19186FDA2AD0F7D6003147F9 /* DashboardCell.xib */,
-			);
-			path = DashboardCell;
-			sourceTree = "<group>";
-		};
 		195153672ACF772800677A97 = {
 			isa = PBXGroup;
 			children = (
 				19B5A6A62AD072ED0063E1CD /* API */,
 				19B5A6A32AD0706B0063E1CD /* Extensions */,
+				19186FDD2AD1572C003147F9 /* Components */,
 				195153A32ACF773B00677A97 /* Configurations */,
 				195153722ACF772800677A97 /* PokemonChallenge */,
 				195153892ACF772900677A97 /* PokemonChallengeTests */,
@@ -234,7 +226,6 @@
 		195153A72ACF776C00677A97 /* Dashboard */ = {
 			isa = PBXGroup;
 			children = (
-				19186FD82AD0F7C1003147F9 /* DashboardCell */,
 				195153AA2ACF781F00677A97 /* Dashboard.storyboard */,
 				195153AB2ACF781F00677A97 /* DashboardViewController.swift */,
 				195153AC2ACF781F00677A97 /* DashboardPresenter.swift */,
@@ -335,6 +326,7 @@
 				19B5A6AA2AD075210063E1CD /* SDWebImageMapKit */,
 				19B5A6BB2AD0F17F0063E1CD /* API */,
 				19B5A6BD2AD0F17F0063E1CD /* Extensions */,
+				19186FDF2AD15966003147F9 /* Components */,
 			);
 			productName = PokemonChallenge;
 			productReference = 195153702ACF772800677A97 /* Pokemon Test.app */;
@@ -427,7 +419,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				19186FDC2AD0F7D6003147F9 /* DashboardCell.xib in Resources */,
+				19186FDE2AD158D7003147F9 /* Components in Resources */,
 				19B5A6B92AD07EA00063E1CD /* MainTabBar.storyboard in Resources */,
 				19B5A6B42AD07C100063E1CD /* API in Resources */,
 				195153BF2ACF782C00677A97 /* CardDetails.storyboard in Resources */,
@@ -480,7 +472,6 @@
 				195153D32ACF783800677A97 /* FavoritesRouter.swift in Sources */,
 				195153762ACF772800677A97 /* SceneDelegate.swift in Sources */,
 				195153B22ACF781F00677A97 /* DashboardViewController.swift in Sources */,
-				19186FDB2AD0F7D6003147F9 /* DashboardCell.swift in Sources */,
 				195153B72ACF781F00677A97 /* DashboardRouter.swift in Sources */,
 				195153B42ACF781F00677A97 /* DashboardInteractor.swift in Sources */,
 				195153C52ACF782C00677A97 /* CardDetailsRouter.swift in Sources */,
@@ -848,6 +839,10 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		19186FDF2AD15966003147F9 /* Components */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Components;
+		};
 		19B5A6A82AD075210063E1CD /* SDWebImage */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 19B5A6A72AD075210063E1CD /* XCRemoteSwiftPackageReference "SDWebImage" */;
