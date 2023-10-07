@@ -28,6 +28,10 @@ final class DashboardViewController: UIViewController {
         setup()
     }
 
+    override func loadView() {
+        super.loadView()
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white

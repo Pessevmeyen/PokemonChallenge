@@ -51,20 +51,30 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 extension SceneDelegate {
     func setInitialController(with window: UIWindow?) {
+        let mainTabBarController = MainTabBarViewController()
+
         let dashboardStoryboard = UIStoryboard(name: "Dashboard", bundle: nil)
-        let dashboard = dashboardStoryboard.instantiateInitialViewController()!
-
         let favoritesStoryboard = UIStoryboard(name: "Favorites", bundle: nil)
-        let favorites = favoritesStoryboard.instantiateInitialViewController()!
 
-        let tabBarController = window?.rootViewController as! UITabBarController
-        tabBarController.viewControllers = [dashboard, favorites]
+        let dashboardViewController = dashboardStoryboard.instantiateInitialViewController() as! DashboardViewController
+        let favoritesViewController = favoritesStoryboard.instantiateInitialViewController() as! FavoritesViewController
 
-//        let storyboard = UIStoryboard(name: "MainTabBar", bundle: nil)
-//        let initialViewController = storyboard.instantiateInitialViewController()
-//        guard let window else { return }
-//        window.rootViewController = initialViewController
-//        window.makeKeyAndVisible()
+        dashboardViewController.navigationController?.topViewController?.title = "Dashboard"
+        dashboardViewController.tabBarItem = UITabBarItem(
+            title: "Dashboard",
+            image: UIImage(systemName: "house"),
+            selectedImage: UIImage(systemName: "house.fill")
+        )
+        favoritesViewController.tabBarItem = UITabBarItem(
+            title: "Favorites",
+            image: UIImage(systemName: "heart"),
+            selectedImage: UIImage(systemName: "heart.fill")
+        )
+
+        mainTabBarController.viewControllers = [dashboardViewController, favoritesViewController]
+
+        window?.rootViewController = mainTabBarController
+        window?.makeKeyAndVisible()
     }
 }
 
