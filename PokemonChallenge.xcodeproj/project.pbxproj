@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		19110DE42AD1D486004E4DF9 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 19110DE32AD1D486004E4DF9 /* Alamofire */; };
 		19186FDE2AD158D7003147F9 /* Components in Resources */ = {isa = PBXBuildFile; fileRef = 19186FDD2AD1572C003147F9 /* Components */; };
 		19186FE02AD15966003147F9 /* Components in Frameworks */ = {isa = PBXBuildFile; productRef = 19186FDF2AD15966003147F9 /* Components */; };
 		195153742ACF772800677A97 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153732ACF772800677A97 /* AppDelegate.swift */; };
@@ -122,6 +123,7 @@
 				19B5A6BC2AD0F17F0063E1CD /* API in Frameworks */,
 				19B5A6AB2AD075210063E1CD /* SDWebImageMapKit in Frameworks */,
 				19B5A6BE2AD0F17F0063E1CD /* Extensions in Frameworks */,
+				19110DE42AD1D486004E4DF9 /* Alamofire in Frameworks */,
 				19186FE02AD15966003147F9 /* Components in Frameworks */,
 				19B5A6A92AD075210063E1CD /* SDWebImage in Frameworks */,
 			);
@@ -327,6 +329,7 @@
 				19B5A6BB2AD0F17F0063E1CD /* API */,
 				19B5A6BD2AD0F17F0063E1CD /* Extensions */,
 				19186FDF2AD15966003147F9 /* Components */,
+				19110DE32AD1D486004E4DF9 /* Alamofire */,
 			);
 			productName = PokemonChallenge;
 			productReference = 195153702ACF772800677A97 /* Pokemon Test.app */;
@@ -402,6 +405,7 @@
 			mainGroup = 195153672ACF772800677A97;
 			packageReferences = (
 				19B5A6A72AD075210063E1CD /* XCRemoteSwiftPackageReference "SDWebImage" */,
+				19110DE22AD1D486004E4DF9 /* XCRemoteSwiftPackageReference "Alamofire" */,
 			);
 			productRefGroup = 195153712ACF772800677A97 /* Products */;
 			projectDirPath = "";
@@ -831,6 +835,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		19110DE22AD1D486004E4DF9 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.0;
+			};
+		};
 		19B5A6A72AD075210063E1CD /* XCRemoteSwiftPackageReference "SDWebImage" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/SDWebImage/SDWebImage.git";
@@ -842,6 +854,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		19110DE32AD1D486004E4DF9 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 19110DE22AD1D486004E4DF9 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
 		19186FDF2AD15966003147F9 /* Components */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Components;

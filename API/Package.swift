@@ -11,11 +11,15 @@ let package = Package(
             targets: ["API"]
         ),
     ],
-    dependencies: [],
+    dependencies: [
+        .package(url: "https://github.com/Alamofire/Alamofire.git", from: "5.8.0")
+    ],
     targets: [
         .target(
             name: "API",
-            dependencies: []),
+            dependencies: [
+                "Alamofire"
+            ]),
         .testTarget(
             name: "APITests",
             dependencies: ["API"]

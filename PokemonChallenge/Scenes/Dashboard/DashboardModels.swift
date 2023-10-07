@@ -29,11 +29,11 @@ enum Dashboard {
         }
 
         struct Response {
-            let items: [CardCell.ViewModel]
+            let items: [CardCell.ViewModel]?
         }
 
         struct ViewModel {
-            let items: [CardCell.ViewModel]
+            let items: [CardCell.ViewModel]?
         }
     }
 
