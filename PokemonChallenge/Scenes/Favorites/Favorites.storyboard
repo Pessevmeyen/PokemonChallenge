@@ -17,7 +17,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="2wD-nn-ZzA">
-                                <rect key="frame" x="24" y="72" width="366" height="766"/>
+                                <rect key="frame" x="24" y="72" width="366" height="790"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="tAh-Cc-sKV">
                                     <size key="itemSize" width="128" height="128"/>
@@ -33,7 +33,7 @@
                         <constraints>
                             <constraint firstItem="acR-sl-ate" firstAttribute="trailing" secondItem="2wD-nn-ZzA" secondAttribute="trailing" constant="24" id="VE3-su-Z5C"/>
                             <constraint firstItem="2wD-nn-ZzA" firstAttribute="top" secondItem="acR-sl-ate" secondAttribute="top" constant="24" id="Zzx-oK-VyB"/>
-                            <constraint firstItem="acR-sl-ate" firstAttribute="bottom" secondItem="2wD-nn-ZzA" secondAttribute="bottom" constant="24" id="npJ-6f-DqM"/>
+                            <constraint firstItem="acR-sl-ate" firstAttribute="bottom" secondItem="2wD-nn-ZzA" secondAttribute="bottom" id="npJ-6f-DqM"/>
                             <constraint firstItem="2wD-nn-ZzA" firstAttribute="leading" secondItem="acR-sl-ate" secondAttribute="leading" constant="24" id="wzE-Py-fN3"/>
                         </constraints>
                     </view>

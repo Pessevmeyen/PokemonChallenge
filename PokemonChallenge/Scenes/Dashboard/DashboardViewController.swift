@@ -83,12 +83,11 @@ final class DashboardViewController: UIViewController {
 
     @objc func handleLongPress(gesture : UILongPressGestureRecognizer!) {
         if gesture.state != .began { return }
-
         let point = gesture.location(in: self.collectionView)
-
         guard let indexPath = collectionView.indexPathForItem(at: point),
               let item = viewModel?.items?[indexPath.row] else { return }
-        tabBarController?.tabBar.items?[1].image = UIImage(systemName: "heart.fill")
+        let image = UIImage(systemName: "heart.fill")?.withRenderingMode(.alwaysOriginal).withTintColor(.systemRed)
+        tabBarController?.tabBar.items?[1].image = image
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
             self.tabBarController?.tabBar.items?[1].image = UIImage(systemName: "heart")
         }
@@ -110,6 +109,7 @@ extension DashboardViewController {
 
 extension DashboardViewController: UISearchBarDelegate {
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
+        guard searchText.count >= 2 else { return }
         activityIndicator.startAnimating()
         setBlurryView()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in

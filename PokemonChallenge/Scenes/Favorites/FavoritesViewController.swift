@@ -104,7 +104,10 @@ extension FavoritesViewController: UICollectionViewDelegate, UICollectionViewDat
 extension FavoritesViewController: FavoritesDisplayLogic {
     func displayFavoritedCards(viewModel: Favorites.FavoritedCards.ViewModel) {
         self.viewModel = viewModel
-        collectionView.reloadData()
+        UIView.animate(withDuration: 0.5) { [weak self] in
+            guard let self else { return }
+            collectionView.reloadData()
+        }
     }
 
     func displayCardDetails() {

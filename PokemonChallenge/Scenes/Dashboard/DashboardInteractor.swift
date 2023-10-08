@@ -28,7 +28,7 @@ final class DashboardInteractor: DashboardBusinessLogic, DashboardDataStore {
 
     func filterCards(request: Dashboard.Filter.Request) {
         guard let isSearched = request.searchedHealth?.isEmpty, !isSearched,
-              let health = request.searchedHealth, health.count >= 2 else {
+              let health = request.searchedHealth else {
             presenter?.presentFilteredCards(response: .init(items: nil))
             return
         }

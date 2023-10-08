@@ -71,7 +71,7 @@ extension SceneDelegate {
         favoritesViewController.tabBarItem = UITabBarItem(
             title: "Favorites",
             image: UIImage(systemName: "heart"),
-            selectedImage: UIImage(systemName: "heart.fill")
+            selectedImage: UIImage(systemName: "heart.fill")?.withRenderingMode(.alwaysOriginal).withTintColor(.systemRed)
         )
 
         mainTabBarController.viewControllers = [dashboardNavigationController, favoritesNavigationController]
