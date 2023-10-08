@@ -8,7 +8,7 @@
 import Foundation
 
 protocol FavoritesRoutingLogic: AnyObject {
-
+    func routeToDetails()
 }
 
 protocol FavoritesDataPassing: AnyObject {
@@ -16,8 +16,14 @@ protocol FavoritesDataPassing: AnyObject {
 }
 
 final class FavoritesRouter: FavoritesRoutingLogic, FavoritesDataPassing {
-    
+
     weak var viewController: FavoritesViewController?
     var dataStore: FavoritesDataStore?
 
+    func routeToDetails() {
+        let controller: CardDetailsViewController = UIApplication.getViewController()
+        controller.router?.dataStore?.cardModel = dataStore?.cardModel
+        controller.title = "Details"
+        viewController?.navigationController?.pushViewController(controller, animated: true)
+    }
 }
