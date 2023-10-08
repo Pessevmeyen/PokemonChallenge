@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIKit
 
 protocol FavoritesRoutingLogic: AnyObject {
     func routeToDetails()

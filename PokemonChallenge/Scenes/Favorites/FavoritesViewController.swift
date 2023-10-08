@@ -43,6 +43,7 @@ final class FavoritesViewController: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = .white
         collectionView.setCollectionViewLayout(setGridLayout(), animated: true)
+        addLongPressGesture(to: collectionView, target: self, action: #selector(handleLongPress))
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -73,6 +74,13 @@ final class FavoritesViewController: UIViewController {
         gridLayout.minimumInteritemSpacing = 1
         collectionView.setCollectionViewLayout(gridLayout, animated: true)
         return gridLayout
+    }
+
+    @objc func handleLongPress(gesture : UILongPressGestureRecognizer!) {
+        if gesture.state != .began { return }
+        let point = gesture.location(in: self.collectionView)
+        guard let indexPath = collectionView.indexPathForItem(at: point) else { return }
+        interactor?.unFavoriteCard(request: .init(index: indexPath.row))
     }
 }
 

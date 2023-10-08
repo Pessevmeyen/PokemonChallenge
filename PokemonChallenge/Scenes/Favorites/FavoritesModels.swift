@@ -21,5 +21,15 @@ enum Favorites {
             var items: [CardCell.ViewModel]
         }
     }
+
+    enum SelectedCard {
+        struct Request {
+            let index: Int
+        }
+
+        struct Response {}
+
+        struct ViewModel {}
+    }
 }
 // swiftlint:enable nesting

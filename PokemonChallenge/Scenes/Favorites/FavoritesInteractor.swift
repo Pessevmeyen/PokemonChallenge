@@ -11,7 +11,8 @@ import Components
 
 protocol FavoritesBusinessLogic: AnyObject {
     func fetchFavoritedCards()
-    func arrangeRoutable(request: Dashboard.RouteToDetail.Request)
+    func arrangeRoutable(request: Favorites.SelectedCard.Request)
+    func unFavoriteCard(request: Favorites.SelectedCard.Request)
 }
 
 protocol FavoritesDataStore: AnyObject {
@@ -26,12 +27,22 @@ final class FavoritesInteractor: FavoritesBusinessLogic, FavoritesDataStore {
     var cardModels: [CardCell.ViewModel]?
 
     func fetchFavoritedCards() {
-        cardModels = UserDefaultsHelper.shared.load(for: .favorite)
+        cardModels = fetchCards()
         presenter?.presentFavoritedCards(response: .init(items: cardModels ?? []))
     }
 
-    func arrangeRoutable(request: Dashboard.RouteToDetail.Request) {
+    func arrangeRoutable(request: Favorites.SelectedCard.Request) {
         cardModel = cardModels?[request.index]
         presenter?.presentCardDetails()
+    }
+
+    func unFavoriteCard(request: Favorites.SelectedCard.Request) {
+        UserDefaultsHelper.shared.remove(at: request.index, forKey: .favorite)
+        cardModels = fetchCards()
+        presenter?.presentFavoritedCards(response: .init(items: cardModels ?? []))
+    }
+
+    func fetchCards() -> [CardCell.ViewModel] {
+        return UserDefaultsHelper.shared.load(for: .favorite)
     }
 }
