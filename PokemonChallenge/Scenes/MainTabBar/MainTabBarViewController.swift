@@ -18,6 +18,7 @@ class MainTabBarViewController: UITabBarController, UITabBarControllerDelegate {
         tabBar.tintColor = .label
         tabBar.layer.borderWidth = 1.0
         tabBar.layer.borderColor = UIColor.lightGray.cgColor
+        tabBar.layer.cornerRadius = 24
         delegate = self
     }
 }
