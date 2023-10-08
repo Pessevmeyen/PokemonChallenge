@@ -15,11 +15,9 @@ protocol FavoritesDisplayLogic: AnyObject {
 
 final class FavoritesViewController: UIViewController {
     
-    @IBOutlet var collectionView: UICollectionView! {
+    @IBOutlet var collectionView: CardsCollectionView! {
         didSet {
-            collectionView.delegate = self
-            collectionView.dataSource = self
-            CardCell.registerCell(collectionView.self)
+            collectionView.cardsCollectionViewDelegate = self
         }
     }
 
@@ -42,7 +40,6 @@ final class FavoritesViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
-        collectionView.setCollectionViewLayout(setGridLayout(), animated: true)
         addLongPressGesture(to: collectionView, target: self, action: #selector(handleLongPress))
     }
 
@@ -66,16 +63,6 @@ final class FavoritesViewController: UIViewController {
         router.dataStore = interactor
     }
 
-    private func setGridLayout() -> UICollectionViewFlowLayout {
-        let gridLayout = UICollectionViewFlowLayout()
-        gridLayout.scrollDirection = .vertical
-        gridLayout.itemSize = CGSize(width: (view.frame.size.width / 3) + 29, height: (view.frame.size.height / 3))
-        gridLayout.minimumLineSpacing = 5
-        gridLayout.minimumInteritemSpacing = 1
-        collectionView.setCollectionViewLayout(gridLayout, animated: true)
-        return gridLayout
-    }
-
     @objc func handleLongPress(gesture : UILongPressGestureRecognizer!) {
         if gesture.state != .began { return }
         let point = gesture.location(in: self.collectionView)
@@ -84,19 +71,8 @@ final class FavoritesViewController: UIViewController {
     }
 }
 
-extension FavoritesViewController: UICollectionViewDelegate, UICollectionViewDataSource {
-    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return viewModel?.items.count ?? 0
-    }
-
-    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell: CardCell = collectionView.dequeueCell(indexPath: indexPath)
-        guard let model = viewModel?.items[indexPath.row] else { return UICollectionViewCell() }
-        cell.setCell(viewModel: model)
-        return cell
-    }
-
-    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+extension FavoritesViewController: CardsCollectionViewDelegate {
+    func didSelectItemAt(_ collectionView: UICollectionView, at indexPath: IndexPath) {
         interactor?.arrangeRoutable(request: .init(index: indexPath.row))
     }
 }
@@ -104,6 +80,7 @@ extension FavoritesViewController: UICollectionViewDelegate, UICollectionViewDat
 extension FavoritesViewController: FavoritesDisplayLogic {
     func displayFavoritedCards(viewModel: Favorites.FavoritedCards.ViewModel) {
         self.viewModel = viewModel
+        collectionView.viewModel = viewModel.items
         UIView.animate(withDuration: 0.5) { [weak self] in
             guard let self else { return }
             collectionView.reloadData()

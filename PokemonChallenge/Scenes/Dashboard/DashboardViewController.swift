@@ -29,11 +29,9 @@ final class DashboardViewController: UIViewController {
         }
     }
 
-    @IBOutlet var collectionView: UICollectionView! {
+    @IBOutlet var collectionView: CardsCollectionView! {
         didSet {
-            collectionView.delegate = self
-            collectionView.dataSource = self
-            CardCell.registerCell(collectionView.self)
+            collectionView.cardsCollectionViewDelegate = self
         }
     }
     @IBOutlet var blurView: UIView!
@@ -58,7 +56,6 @@ final class DashboardViewController: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = .white
         setDismissKeyboard()
-        collectionView.setCollectionViewLayout(setGridLayout(), animated: true)
         addLongPressGesture(to: collectionView, target: self, action: #selector(handleLongPress))
     }
     
@@ -95,18 +92,6 @@ final class DashboardViewController: UIViewController {
     }
 }
 
-extension DashboardViewController {
-    private func setGridLayout() -> UICollectionViewFlowLayout {
-        let gridLayout = UICollectionViewFlowLayout()
-        gridLayout.scrollDirection = .vertical
-        gridLayout.itemSize = CGSize(width: (view.frame.size.width / 3) + 29, height: (view.frame.size.height / 3))
-        gridLayout.minimumLineSpacing = 5
-        gridLayout.minimumInteritemSpacing = 1
-        collectionView.setCollectionViewLayout(gridLayout, animated: true)
-        return gridLayout
-    }
-}
-
 extension DashboardViewController: UISearchBarDelegate {
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
         guard searchText.count >= 2 else { return }
@@ -125,19 +110,8 @@ extension DashboardViewController: UISearchBarDelegate {
     }
 }
 
-extension DashboardViewController: UICollectionViewDelegate, UICollectionViewDataSource {
-    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return viewModel?.items?.count ?? 0
-    }
-
-    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell: CardCell = collectionView.dequeueCell(indexPath: indexPath)
-        guard let model = viewModel?.items?[indexPath.row] else { return UICollectionViewCell() }
-        cell.setCell(viewModel: model)
-        return cell
-    }
-
-    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+extension DashboardViewController: CardsCollectionViewDelegate {
+    func didSelectItemAt(_ collectionView: UICollectionView, at indexPath: IndexPath) {
         interactor?.arrangeRoutable(request: .init(index: indexPath.row))
     }
 }
@@ -145,7 +119,8 @@ extension DashboardViewController: UICollectionViewDelegate, UICollectionViewDat
 extension DashboardViewController: DashboardDisplayLogic {
     func displayFilteredCards(viewModel: Dashboard.Filter.ViewModel) {
         self.viewModel = viewModel
-        self.collectionView.reloadData()
+        collectionView.viewModel = viewModel.items
+        collectionView.reloadData()
         activityIndicator.stopAnimating()
         setBlurryView()
     }

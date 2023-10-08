@@ -23,8 +23,8 @@
                                     <outlet property="delegate" destination="nxe-uw-h5I" id="aXh-2u-CUN"/>
                                 </connections>
                             </searchBar>
-                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="BU9-YE-JWJ">
-                                <rect key="frame" x="24" y="140" width="366" height="698"/>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="BU9-YE-JWJ" customClass="CardsCollectionView" customModule="Components">
+                                <rect key="frame" x="24" y="140" width="366" height="722"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="5dB-8x-AXQ">
                                     <size key="itemSize" width="128" height="128"/>
@@ -59,7 +59,7 @@
                             <constraint firstItem="TiN-2C-sED" firstAttribute="leading" secondItem="acR-sl-ate" secondAttribute="leading" constant="24" id="YRQ-tu-PiD"/>
                             <constraint firstItem="czH-hw-1Vl" firstAttribute="leading" secondItem="acR-sl-ate" secondAttribute="leading" id="Z9X-Cj-1LQ"/>
                             <constraint firstItem="czH-hw-1Vl" firstAttribute="top" secondItem="chM-je-gA4" secondAttribute="top" id="afQ-Y6-4ep"/>
-                            <constraint firstItem="acR-sl-ate" firstAttribute="bottom" secondItem="BU9-YE-JWJ" secondAttribute="bottom" constant="24" id="bLn-N1-SXN"/>
+                            <constraint firstItem="acR-sl-ate" firstAttribute="bottom" secondItem="BU9-YE-JWJ" secondAttribute="bottom" id="bLn-N1-SXN"/>
                             <constraint firstItem="acR-sl-ate" firstAttribute="trailing" secondItem="BU9-YE-JWJ" secondAttribute="trailing" constant="24" id="sYE-y5-9wp"/>
                             <constraint firstItem="BU9-YE-JWJ" firstAttribute="top" secondItem="TiN-2C-sED" secondAttribute="bottom" constant="12" id="uln-zu-oCn"/>
                             <constraint firstItem="TiN-2C-sED" firstAttribute="top" secondItem="acR-sl-ate" secondAttribute="top" constant="24" id="y01-zj-HKW"/>
