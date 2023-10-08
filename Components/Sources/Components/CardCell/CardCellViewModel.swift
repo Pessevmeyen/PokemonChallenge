@@ -9,7 +9,7 @@ import Foundation
 import UIKit
 
 public extension CardCell {
-    struct ViewModel {
+    struct ViewModel: Codable {
         public let imageURL: String
         public let imageURLWithHighResolution: String
         public let artistName: String?

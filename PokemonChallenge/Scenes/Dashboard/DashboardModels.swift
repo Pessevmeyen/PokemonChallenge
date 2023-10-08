@@ -46,6 +46,15 @@ enum Dashboard {
 
         struct ViewModel {}
     }
-    
+
+    enum FavoriteCard {
+        struct Request {
+            let item: CardCell.ViewModel
+        }
+
+        struct Response {}
+
+        struct ViewModel {}
+    }
 }
 // swiftlint:enable nesting

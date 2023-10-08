@@ -19,7 +19,7 @@ public class CardCell: UICollectionViewCell {
 
     public override func awakeFromNib() {
         super.awakeFromNib()
-        cardName.font = .systemFont(ofSize: 20, weight: .bold)
+        cardName.font = .systemFont(ofSize: 16, weight: .bold)
         cardName.textColor = .systemGreen
     }
 

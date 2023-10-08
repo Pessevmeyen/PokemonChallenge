@@ -8,10 +8,12 @@
 import Foundation
 import Components
 import API
+import DataStorage
 
 protocol DashboardBusinessLogic: AnyObject {
     func filterCards(request: Dashboard.Filter.Request)
     func arrangeRoutable(request: Dashboard.RouteToDetail.Request)
+    func favoriteCard(request: Dashboard.FavoriteCard.Request)
 }
 
 protocol DashboardDataStore: AnyObject {
@@ -30,12 +32,8 @@ final class DashboardInteractor: DashboardBusinessLogic, DashboardDataStore {
             presenter?.presentFilteredCards(response: .init(items: nil))
             return
         }
-
-        let request = PokemonRequest(
-            health: health
-        )
-
-        NetworkingManager.fetchPokemons(hpValue: request.health ?? "", method: .get) { [weak self] response in
+        guard let health = request.searchedHealth else { return }
+        NetworkingManager.fetchPokemons(hpValue: health, method: .get) { [weak self] response in
             guard let self else { return }
             cardModels = response?.cards.map {
                 .init(
@@ -46,6 +44,7 @@ final class DashboardInteractor: DashboardBusinessLogic, DashboardDataStore {
                     health: Int($0.hp ?? "") ?? 0
                 )
             }
+
             guard let number = Int(health) else { return }
             let filteredCards = cardModels?.filter { $0.health >= number }
             if !(filteredCards?.isEmpty ?? true) {
@@ -61,5 +60,9 @@ final class DashboardInteractor: DashboardBusinessLogic, DashboardDataStore {
     func arrangeRoutable(request: Dashboard.RouteToDetail.Request) {
         cardModel = cardModels?[request.index]
         presenter?.presentCardDetails()
+    }
+
+    func favoriteCard(request: Dashboard.FavoriteCard.Request) {
+        UserDefaultsHelper.shared.save(request.item.self, for: .favorite)
     }
 }
