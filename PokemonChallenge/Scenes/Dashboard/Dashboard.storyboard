@@ -23,7 +23,7 @@
                                     <outlet property="delegate" destination="nxe-uw-h5I" id="aXh-2u-CUN"/>
                                 </connections>
                             </searchBar>
-                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="BU9-YE-JWJ" customClass="CardsCollectionView" customModule="Components">
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" delaysContentTouches="NO" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="BU9-YE-JWJ" customClass="CardsCollectionView" customModule="Components">
                                 <rect key="frame" x="24" y="140" width="366" height="722"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="5dB-8x-AXQ">

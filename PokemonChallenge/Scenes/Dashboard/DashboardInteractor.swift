@@ -32,7 +32,7 @@ final class DashboardInteractor: DashboardBusinessLogic, DashboardDataStore {
             presenter?.presentFilteredCards(response: .init(items: nil))
             return
         }
-        guard let health = request.searchedHealth else { return }
+
         NetworkingManager.fetchPokemons(hpValue: health, method: .get) { [weak self] response in
             guard let self else { return }
             cardModels = response?.cards.map {
