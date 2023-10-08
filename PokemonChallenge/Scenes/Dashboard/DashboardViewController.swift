@@ -59,6 +59,7 @@ final class DashboardViewController: UIViewController {
         view.backgroundColor = .white
         setDismissKeyboard()
         collectionView.setCollectionViewLayout(setGridLayout(), animated: true)
+        addLongPressGesture(to: collectionView, target: self, action: #selector(handleLongPress))
     }
     
     // MARK: Setup
@@ -78,6 +79,20 @@ final class DashboardViewController: UIViewController {
 
     func setBlurryView() {
         blurView.isHidden = activityIndicator.isHidden
+    }
+
+    @objc func handleLongPress(gesture : UILongPressGestureRecognizer!) {
+        if gesture.state != .began { return }
+
+        let point = gesture.location(in: self.collectionView)
+
+        guard let indexPath = collectionView.indexPathForItem(at: point),
+              let item = viewModel?.items?[indexPath.row] else { return }
+        tabBarController?.tabBar.items?[1].image = UIImage(systemName: "heart.fill")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            self.tabBarController?.tabBar.items?[1].image = UIImage(systemName: "heart")
+        }
+        interactor?.favoriteCard(request: .init(item: item))
     }
 }
 

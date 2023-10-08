@@ -30,3 +30,10 @@ public extension UIViewController {
         present(alert, animated: true, completion: nil)
     }
 }
+
+public extension UIViewController {
+    func addLongPressGesture(to view: UIView, target: Any?, action: Selector?) {
+        let longPressGesture = UILongPressGestureRecognizer(target: target, action: action)
+        view.addGestureRecognizer(longPressGesture)
+    }
+}
