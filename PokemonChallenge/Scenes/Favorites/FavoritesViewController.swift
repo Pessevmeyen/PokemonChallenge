@@ -10,6 +10,7 @@ import Components
 
 protocol FavoritesDisplayLogic: AnyObject {
     func displayFavoritedCards(viewModel: Favorites.FavoritedCards.ViewModel)
+    func displayCardDetails()
 }
 
 final class FavoritesViewController: UIViewController {
@@ -86,11 +87,19 @@ extension FavoritesViewController: UICollectionViewDelegate, UICollectionViewDat
         cell.setCell(viewModel: model)
         return cell
     }
+
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        interactor?.arrangeRoutable(request: .init(index: indexPath.row))
+    }
 }
 
 extension FavoritesViewController: FavoritesDisplayLogic {
     func displayFavoritedCards(viewModel: Favorites.FavoritedCards.ViewModel) {
         self.viewModel = viewModel
         collectionView.reloadData()
+    }
+
+    func displayCardDetails() {
+        router?.routeToDetails()
     }
 }
