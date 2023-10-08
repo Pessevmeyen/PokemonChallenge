@@ -8,7 +8,7 @@
 import Foundation
 
 protocol FavoritesRoutingLogic: AnyObject {
-    
+
 }
 
 protocol FavoritesDataPassing: AnyObject {
@@ -19,5 +19,5 @@ final class FavoritesRouter: FavoritesRoutingLogic, FavoritesDataPassing {
     
     weak var viewController: FavoritesViewController?
     var dataStore: FavoritesDataStore?
-    
+
 }

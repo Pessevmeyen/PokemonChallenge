@@ -6,25 +6,20 @@
 //
 
 import Foundation
+import Components
 
 // swiftlint:disable nesting
 enum Favorites {
-    
-    enum Case {
-        
-        struct Request {
-            
-        }
-        
+    enum FavoritedCards {
+        struct Request {}
+
         struct Response {
-            
+            let items: [CardCell.ViewModel]
         }
-        
+
         struct ViewModel {
-            
+            var items: [CardCell.ViewModel]
         }
-        
     }
-    
 }
 // swiftlint:enable nesting
