@@ -12,7 +12,7 @@ public class NetworkingManager {
     public static func fetchPokemons(
         hpValue: String,
         method: HTTPMethod,
-        success: @escaping(Cards?) -> Void,
+        success: @escaping(PokemonResponse?) -> Void,
         failure: @escaping(ResponseError) -> Void
     ) {
         let baseUrl = "https://api.pokemontcg.io/v1/cards?hp=gte\(hpValue)"
@@ -29,7 +29,7 @@ public class NetworkingManager {
             case .success:
                 do {
                     if let data = response.data {
-                        let pokemonData = try JSONDecoder().decode(Cards.self, from: data)
+                        let pokemonData = try JSONDecoder().decode(PokemonResponse.self, from: data)
                         success(pokemonData)
                     }
                 } catch {

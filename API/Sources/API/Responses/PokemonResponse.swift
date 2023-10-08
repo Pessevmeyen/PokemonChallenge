@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Cards: Codable {
+public struct PokemonResponse: Codable {
     public let cards: [Card]
 
     enum CodingKeys: String, CodingKey {
@@ -25,10 +25,10 @@ public struct Card: Codable {
 
     enum CodingKeys: String, CodingKey {
         case id = "id"
-        case name
-        case imageUrl
+        case name = "name"
+        case imageUrl = "imageUrl"
         case imageUrlHighResolution = "imageUrlHighResolution"
-        case hp
-        case artist
+        case hp = "hp"
+        case artist = "artist"
     }
 }
