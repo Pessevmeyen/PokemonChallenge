@@ -94,7 +94,6 @@ final class DashboardViewController: UIViewController {
 
 extension DashboardViewController: UISearchBarDelegate {
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
-        guard searchText.count >= 2 else { return }
         activityIndicator.startAnimating()
         setBlurryView()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in

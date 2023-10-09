@@ -28,32 +28,33 @@ final class DashboardInteractor: DashboardBusinessLogic, DashboardDataStore {
 
     func filterCards(request: Dashboard.Filter.Request) {
         guard let isSearched = request.searchedHealth?.isEmpty, !isSearched,
-              let health = request.searchedHealth else {
+              let searchedHealth = request.searchedHealth, searchedHealth.count >= 2,
+                let health = Int(request.searchedHealth ?? "") else {
             presenter?.presentFilteredCards(response: .init(items: nil))
             return
         }
 
-        NetworkingManager.fetchPokemons(hpValue: health, method: .get) { [weak self] response in
-            guard let self else { return }
-            cardModels = response?.cards.map {
-                .init(
-                    imageURL: $0.imageUrl ?? "",
-                    imageURLWithHighResolution: $0.imageUrlHighResolution ?? "",
-                    artistName: $0.artist,
-                    pokemonName: $0.name ?? "",
-                    health: Int($0.hp ?? "") ?? 0
-                )
-            }
+        let request = PokemonRequest(
+            health: health
+        )
 
-            guard let number = Int(health) else { return }
-            let filteredCards = cardModels?.filter { $0.health >= number }
-            if !(filteredCards?.isEmpty ?? true) {
-                cardModels = filteredCards
-            }
-            presenter?.presentFilteredCards(response: .init(items: filteredCards ?? []))
-        } failure: { [weak self] error in
+        worker.getPokemons(request: request) { [weak self] result in
             guard let self else { return }
-            presenter?.presentError(with: error.message ?? "")
+            switch result {
+            case let .success(response):
+                cardModels = response?.cards.map {
+                    .init(
+                        imageURL: $0.imageUrl ?? "",
+                        imageURLWithHighResolution: $0.imageUrlHighResolution ?? "",
+                        artistName: $0.artist,
+                        pokemonName: $0.name ?? "",
+                        health: Int($0.hp ?? "") ?? 0
+                    )
+                }
+                presenter?.presentFilteredCards(response: .init(items: cardModels ?? []))
+            case let .failure(error):
+                presenter?.presentError(with: error.localizedDescription)
+            }
         }
     }
 

@@ -9,13 +9,10 @@ import Foundation
 import Alamofire
 
 public class NetworkingManager {
-    public static func fetchPokemons(
-        hpValue: String,
-        method: HTTPMethod,
-        success: @escaping(PokemonResponse?) -> Void,
-        failure: @escaping(ResponseError) -> Void
+    public static func fetchData<T: Decodable>(
+        _ type: T.Type, hpValue: Int, method: HTTPMethod = .get, completion: @escaping ((Result<T?, Error>) -> Void)
     ) {
-        let baseUrl = "https://api.pokemontcg.io/v1/cards?hp=gte\(hpValue)"
+        let baseUrl = API.getURL(with: "v1/cards?hp=gte\(hpValue)")
 
         AF.request(
             baseUrl,
@@ -29,17 +26,16 @@ public class NetworkingManager {
             case .success:
                 do {
                     if let data = response.data {
-                        let pokemonData = try JSONDecoder().decode(PokemonResponse.self, from: data)
-                        success(pokemonData)
+                        let responseData = try JSONDecoder().decode(T.self, from: data)
+                        print(responseData)
+                        completion(.success(responseData))
                     }
                 } catch {
-                    failure(ResponseError.init(code: 0, message: error.localizedDescription))
-                    print("Error Decoding: \(error)")
+                    completion(.failure(error))
                 }
             case let .failure(error):
                 print("Error: \(error)")
-                let errorBlock = ResponseError(code: error.responseCode ?? 0, message: error.localizedDescription)
-                failure(errorBlock)
+                completion(.failure(error))
             }
         }
     }

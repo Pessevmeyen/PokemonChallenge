@@ -1,2 +1,3 @@
 APP_NAME = Pokemon
 BUNDLE_ID = com.furkan.pokemonChallenge
+BASE_URL = https:/$()/api.pokemontcg.io
