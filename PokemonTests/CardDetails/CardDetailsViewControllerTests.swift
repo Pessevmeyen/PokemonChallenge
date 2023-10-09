@@ -1,6 +1,6 @@
 //
 //  CardDetailsViewControllerTests.swift
-//  PokemonChallengeTests
+//  PokemonTests
 //
 //  Created by Furkan MobBook on 6.10.2023.
 //

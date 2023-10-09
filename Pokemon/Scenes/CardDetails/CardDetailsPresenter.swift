@@ -1,6 +1,6 @@
 //
 //  CardDetailsPresenter.swift
-//  PokemonChallenge
+//  Pokemon
 //
 //  Created by Furkan MobBook on 6.10.2023.
 //

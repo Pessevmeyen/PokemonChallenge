@@ -1,13 +1,13 @@
 //
-//  PokemonChallengeUITestsLaunchTests.swift
-//  PokemonChallengeUITests
+//  PokemonUITestsLaunchTests.swift
+//  PokemonUITests
 //
 //  Created by Furkan MobBook on 6.10.2023.
 //
 
 import XCTest
 
-final class PokemonChallengeUITestsLaunchTests: XCTestCase {
+final class PokemonUITestsLaunchTests: XCTestCase {
 
     override class var runsForEachTargetApplicationUIConfiguration: Bool {
         true

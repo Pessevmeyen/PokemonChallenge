@@ -1,6 +1,6 @@
 //
-//  PokemonChallengeUITests.swift
-//  PokemonChallengeUITests
+//  PokemonUITests.swift
+//  PokemonUITests
 //
 //  Created by Furkan MobBook on 6.10.2023.
 //
@@ -8,7 +8,7 @@
 import XCTest
 import Pokemon
 
-final class PokemonChallengeUITests: XCTestCase {
+final class PokemonUITests: XCTestCase {
 
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.
