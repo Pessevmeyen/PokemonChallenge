@@ -12,12 +12,14 @@ let package = Package(
         ),
     ],
     dependencies: [
+        .package(name: "Extensions", path: "../Extensions"),
         .package(url: "https://github.com/Alamofire/Alamofire.git", from: "5.8.0")
     ],
     targets: [
         .target(
             name: "API",
             dependencies: [
+                "Extensions",
                 "Alamofire"
             ]),
         .testTarget(

@@ -8,13 +8,13 @@
 import Foundation
 
 public struct PokemonRequest: Codable {
-    public let health: String?
+    public let health: Int?
 
     enum CodingKeys: String, CodingKey {
         case health = "hp"
     }
 
-    public init(health: String? = nil) {
+    public init(health: Int? = nil) {
         self.health = health
     }
 }
