@@ -7,15 +7,19 @@
 
 import Foundation
 
-public struct PokemonResponse: Codable {
+public struct PokemonResponse: Codable, Equatable {
     public let cards: [Card]
 
     enum CodingKeys: String, CodingKey {
         case cards = "cards"
     }
+
+    public static func == (lhs: PokemonResponse, rhs: PokemonResponse) -> Bool {
+        lhs.cards == rhs.cards
+    }
 }
 
-public struct Card: Codable {
+public struct Card: Codable, Equatable {
     public let id: String?
     public let name: String?
     public let imageUrl: String?

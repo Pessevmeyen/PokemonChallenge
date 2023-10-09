@@ -6,6 +6,7 @@
 //
 
 import XCTest
+import Pokemon
 
 final class PokemonChallengeUITests: XCTestCase {
 

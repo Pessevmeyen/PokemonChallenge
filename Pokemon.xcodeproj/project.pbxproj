@@ -18,8 +18,8 @@
 		1951537B2ACF772800677A97 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 195153792ACF772800677A97 /* Main.storyboard */; };
 		1951537D2ACF772900677A97 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1951537C2ACF772900677A97 /* Assets.xcassets */; };
 		195153802ACF772900677A97 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1951537E2ACF772900677A97 /* LaunchScreen.storyboard */; };
-		195153952ACF772900677A97 /* PokemonChallengeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153942ACF772900677A97 /* PokemonChallengeUITests.swift */; };
-		195153972ACF772900677A97 /* PokemonChallengeUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153962ACF772900677A97 /* PokemonChallengeUITestsLaunchTests.swift */; };
+		195153952ACF772900677A97 /* PokemonUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153942ACF772900677A97 /* PokemonUITests.swift */; };
+		195153972ACF772900677A97 /* PokemonUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153962ACF772900677A97 /* PokemonUITestsLaunchTests.swift */; };
 		195153B12ACF781F00677A97 /* Dashboard.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 195153AA2ACF781F00677A97 /* Dashboard.storyboard */; };
 		195153B22ACF781F00677A97 /* DashboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153AB2ACF781F00677A97 /* DashboardViewController.swift */; };
 		195153B32ACF781F00677A97 /* DashboardPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153AC2ACF781F00677A97 /* DashboardPresenter.swift */; };
@@ -60,14 +60,14 @@
 			containerPortal = 195153682ACF772800677A97 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 1951536F2ACF772800677A97;
-			remoteInfo = PokemonChallenge;
+			remoteInfo = Pokemon;
 		};
 		195153912ACF772900677A97 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 195153682ACF772800677A97 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 1951536F2ACF772800677A97;
-			remoteInfo = PokemonChallenge;
+			remoteInfo = Pokemon;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -82,10 +82,10 @@
 		1951537C2ACF772900677A97 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1951537F2ACF772900677A97 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		195153812ACF772900677A97 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		195153862ACF772900677A97 /* PokemonChallengeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PokemonChallengeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		195153902ACF772900677A97 /* PokemonChallengeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PokemonChallengeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		195153942ACF772900677A97 /* PokemonChallengeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonChallengeUITests.swift; sourceTree = "<group>"; };
-		195153962ACF772900677A97 /* PokemonChallengeUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonChallengeUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		195153862ACF772900677A97 /* PokemonTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PokemonTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		195153902ACF772900677A97 /* PokemonUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PokemonUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		195153942ACF772900677A97 /* PokemonUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonUITests.swift; sourceTree = "<group>"; };
+		195153962ACF772900677A97 /* PokemonUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		195153A42ACF774B00677A97 /* Development.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Development.xcconfig; sourceTree = "<group>"; };
 		195153A52ACF775800677A97 /* Production.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Production.xcconfig; sourceTree = "<group>"; };
 		195153AA2ACF781F00677A97 /* Dashboard.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Dashboard.storyboard; sourceTree = "<group>"; };
@@ -112,11 +112,11 @@
 		195153D72ACF7D2400677A97 /* DashboardViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewControllerTests.swift; sourceTree = "<group>"; };
 		195153D92ACF7D3200677A97 /* CardDetailsViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardDetailsViewControllerTests.swift; sourceTree = "<group>"; };
 		195153DB2ACF7D3E00677A97 /* FavoritesViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewControllerTests.swift; sourceTree = "<group>"; };
+		19A752C52AD49A7D00AB57B6 /* TestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = TestPlan.xctestplan; sourceTree = "<group>"; };
 		19B5A6A32AD0706B0063E1CD /* Extensions */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Extensions; sourceTree = "<group>"; };
 		19B5A6A62AD072ED0063E1CD /* API */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = API; sourceTree = "<group>"; };
 		19B5A6B62AD07E320063E1CD /* MainTabBarViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabBarViewController.swift; sourceTree = "<group>"; };
 		19B5A6B82AD07EA00063E1CD /* MainTabBar.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = MainTabBar.storyboard; sourceTree = "<group>"; };
-		19FB91672AD478830030796E /* PokemonChallenge.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = PokemonChallenge.xctestplan; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -159,9 +159,9 @@
 				19B5A6A32AD0706B0063E1CD /* Extensions */,
 				19186FDD2AD1572C003147F9 /* Components */,
 				195153A32ACF773B00677A97 /* Configurations */,
-				195153722ACF772800677A97 /* PokemonChallenge */,
-				195153892ACF772900677A97 /* PokemonChallengeTests */,
-				195153932ACF772900677A97 /* PokemonChallengeUITests */,
+				195153722ACF772800677A97 /* Pokemon */,
+				195153892ACF772900677A97 /* PokemonTests */,
+				195153932ACF772900677A97 /* PokemonUITests */,
 				195153712ACF772800677A97 /* Products */,
 				19B5A6BA2AD0F17F0063E1CD /* Frameworks */,
 			);
@@ -171,13 +171,13 @@
 			isa = PBXGroup;
 			children = (
 				195153702ACF772800677A97 /* Pokemon Test.app */,
-				195153862ACF772900677A97 /* PokemonChallengeTests.xctest */,
-				195153902ACF772900677A97 /* PokemonChallengeUITests.xctest */,
+				195153862ACF772900677A97 /* PokemonTests.xctest */,
+				195153902ACF772900677A97 /* PokemonUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		195153722ACF772800677A97 /* PokemonChallenge */ = {
+		195153722ACF772800677A97 /* Pokemon */ = {
 			isa = PBXGroup;
 			children = (
 				195153A62ACF776400677A97 /* Scenes */,
@@ -189,27 +189,27 @@
 				1951537E2ACF772900677A97 /* LaunchScreen.storyboard */,
 				195153812ACF772900677A97 /* Info.plist */,
 			);
-			path = PokemonChallenge;
+			path = Pokemon;
 			sourceTree = "<group>";
 		};
-		195153892ACF772900677A97 /* PokemonChallengeTests */ = {
+		195153892ACF772900677A97 /* PokemonTests */ = {
 			isa = PBXGroup;
 			children = (
-				19FB91672AD478830030796E /* PokemonChallenge.xctestplan */,
+				19A752C52AD49A7D00AB57B6 /* TestPlan.xctestplan */,
 				195153D62ACF7CFF00677A97 /* Favorites */,
 				195153D52ACF7CFA00677A97 /* CardDetails */,
 				195153D42ACF7CF400677A97 /* Dashboard */,
 			);
-			path = PokemonChallengeTests;
+			path = PokemonTests;
 			sourceTree = "<group>";
 		};
-		195153932ACF772900677A97 /* PokemonChallengeUITests */ = {
+		195153932ACF772900677A97 /* PokemonUITests */ = {
 			isa = PBXGroup;
 			children = (
-				195153942ACF772900677A97 /* PokemonChallengeUITests.swift */,
-				195153962ACF772900677A97 /* PokemonChallengeUITestsLaunchTests.swift */,
+				195153942ACF772900677A97 /* PokemonUITests.swift */,
+				195153962ACF772900677A97 /* PokemonUITestsLaunchTests.swift */,
 			);
-			path = PokemonChallengeUITests;
+			path = PokemonUITests;
 			sourceTree = "<group>";
 		};
 		195153A32ACF773B00677A97 /* Configurations */ = {
@@ -317,9 +317,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		1951536F2ACF772800677A97 /* PokemonChallenge */ = {
+		1951536F2ACF772800677A97 /* Pokemon */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1951539A2ACF772900677A97 /* Build configuration list for PBXNativeTarget "PokemonChallenge" */;
+			buildConfigurationList = 1951539A2ACF772900677A97 /* Build configuration list for PBXNativeTarget "Pokemon" */;
 			buildPhases = (
 				1951536C2ACF772800677A97 /* Sources */,
 				1951536D2ACF772800677A97 /* Frameworks */,
@@ -329,7 +329,7 @@
 			);
 			dependencies = (
 			);
-			name = PokemonChallenge;
+			name = Pokemon;
 			packageProductDependencies = (
 				19B5A6A82AD075210063E1CD /* SDWebImage */,
 				19B5A6AA2AD075210063E1CD /* SDWebImageMapKit */,
@@ -339,13 +339,13 @@
 				19110DE32AD1D486004E4DF9 /* Alamofire */,
 				191FBC502AD2EF2700EC2F48 /* DataStorage */,
 			);
-			productName = PokemonChallenge;
+			productName = Pokemon;
 			productReference = 195153702ACF772800677A97 /* Pokemon Test.app */;
 			productType = "com.apple.product-type.application";
 		};
-		195153852ACF772900677A97 /* PokemonChallengeTests */ = {
+		195153852ACF772900677A97 /* PokemonTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1951539D2ACF772900677A97 /* Build configuration list for PBXNativeTarget "PokemonChallengeTests" */;
+			buildConfigurationList = 1951539D2ACF772900677A97 /* Build configuration list for PBXNativeTarget "PokemonTests" */;
 			buildPhases = (
 				195153822ACF772900677A97 /* Sources */,
 				195153832ACF772900677A97 /* Frameworks */,
@@ -356,14 +356,14 @@
 			dependencies = (
 				195153882ACF772900677A97 /* PBXTargetDependency */,
 			);
-			name = PokemonChallengeTests;
-			productName = PokemonChallengeTests;
-			productReference = 195153862ACF772900677A97 /* PokemonChallengeTests.xctest */;
+			name = PokemonTests;
+			productName = PokemonTests;
+			productReference = 195153862ACF772900677A97 /* PokemonTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		1951538F2ACF772900677A97 /* PokemonChallengeUITests */ = {
+		1951538F2ACF772900677A97 /* PokemonUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 195153A02ACF772900677A97 /* Build configuration list for PBXNativeTarget "PokemonChallengeUITests" */;
+			buildConfigurationList = 195153A02ACF772900677A97 /* Build configuration list for PBXNativeTarget "PokemonUITests" */;
 			buildPhases = (
 				1951538C2ACF772900677A97 /* Sources */,
 				1951538D2ACF772900677A97 /* Frameworks */,
@@ -374,9 +374,9 @@
 			dependencies = (
 				195153922ACF772900677A97 /* PBXTargetDependency */,
 			);
-			name = PokemonChallengeUITests;
-			productName = PokemonChallengeUITests;
-			productReference = 195153902ACF772900677A97 /* PokemonChallengeUITests.xctest */;
+			name = PokemonUITests;
+			productName = PokemonUITests;
+			productReference = 195153902ACF772900677A97 /* PokemonUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -402,7 +402,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 1951536B2ACF772800677A97 /* Build configuration list for PBXProject "PokemonChallenge" */;
+			buildConfigurationList = 1951536B2ACF772800677A97 /* Build configuration list for PBXProject "Pokemon" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -419,9 +419,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				1951536F2ACF772800677A97 /* PokemonChallenge */,
-				195153852ACF772900677A97 /* PokemonChallengeTests */,
-				1951538F2ACF772900677A97 /* PokemonChallengeUITests */,
+				1951536F2ACF772800677A97 /* Pokemon */,
+				195153852ACF772900677A97 /* PokemonTests */,
+				1951538F2ACF772900677A97 /* PokemonUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -505,8 +505,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				195153972ACF772900677A97 /* PokemonChallengeUITestsLaunchTests.swift in Sources */,
-				195153952ACF772900677A97 /* PokemonChallengeUITests.swift in Sources */,
+				195153972ACF772900677A97 /* PokemonUITestsLaunchTests.swift in Sources */,
+				195153952ACF772900677A97 /* PokemonUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -515,12 +515,12 @@
 /* Begin PBXTargetDependency section */
 		195153882ACF772900677A97 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 1951536F2ACF772800677A97 /* PokemonChallenge */;
+			target = 1951536F2ACF772800677A97 /* Pokemon */;
 			targetProxy = 195153872ACF772900677A97 /* PBXContainerItemProxy */;
 		};
 		195153922ACF772900677A97 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 1951536F2ACF772800677A97 /* PokemonChallenge */;
+			target = 1951536F2ACF772800677A97 /* Pokemon */;
 			targetProxy = 195153912ACF772900677A97 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -671,7 +671,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = A2X4D6G99N;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = PokemonChallenge/Info.plist;
+				INFOPLIST_FILE = Pokemon/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = MainTabBar;
@@ -701,7 +701,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = A2X4D6G99N;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = PokemonChallenge/Info.plist;
+				INFOPLIST_FILE = Pokemon/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = MainTabBar;
@@ -733,7 +733,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.furkan.PokemonChallengeTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.furkan.PokemonTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
@@ -755,7 +755,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.furkan.PokemonChallengeTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.furkan.PokemonTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
@@ -774,12 +774,12 @@
 				DEVELOPMENT_TEAM = A2X4D6G99N;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.furkan.PokemonChallengeUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.furkan.PokemonUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = PokemonChallenge;
+				TEST_TARGET_NAME = Pokemon;
 			};
 			name = Development;
 		};
@@ -793,19 +793,19 @@
 				DEVELOPMENT_TEAM = A2X4D6G99N;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.furkan.PokemonChallengeUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.furkan.PokemonUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = PokemonChallenge;
+				TEST_TARGET_NAME = Pokemon;
 			};
 			name = Production;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		1951536B2ACF772800677A97 /* Build configuration list for PBXProject "PokemonChallenge" */ = {
+		1951536B2ACF772800677A97 /* Build configuration list for PBXProject "Pokemon" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				195153982ACF772900677A97 /* Development */,
@@ -814,7 +814,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Production;
 		};
-		1951539A2ACF772900677A97 /* Build configuration list for PBXNativeTarget "PokemonChallenge" */ = {
+		1951539A2ACF772900677A97 /* Build configuration list for PBXNativeTarget "Pokemon" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1951539B2ACF772900677A97 /* Development */,
@@ -823,7 +823,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Production;
 		};
-		1951539D2ACF772900677A97 /* Build configuration list for PBXNativeTarget "PokemonChallengeTests" */ = {
+		1951539D2ACF772900677A97 /* Build configuration list for PBXNativeTarget "PokemonTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1951539E2ACF772900677A97 /* Development */,
@@ -832,7 +832,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Production;
 		};
-		195153A02ACF772900677A97 /* Build configuration list for PBXNativeTarget "PokemonChallengeUITests" */ = {
+		195153A02ACF772900677A97 /* Build configuration list for PBXNativeTarget "PokemonUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				195153A12ACF772900677A97 /* Development */,

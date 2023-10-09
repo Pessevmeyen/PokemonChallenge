@@ -16,8 +16,8 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "1951536F2ACF772800677A97"
                BuildableName = "Pokemon.app"
-               BlueprintName = "PokemonChallenge"
-               ReferencedContainer = "container:PokemonChallenge.xcodeproj">
+               BlueprintName = "Pokemon"
+               ReferencedContainer = "container:Pokemon.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -31,6 +31,9 @@
          <TestPlanReference
             reference = "container:PokemonChallenge.xctestplan"
             default = "YES">
+         </TestPlanReference>
+         <TestPlanReference
+            reference = "container:PokemonTests/TestPlan.xctestplan">
          </TestPlanReference>
       </TestPlans>
       <Testables>
@@ -74,8 +77,8 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "1951536F2ACF772800677A97"
             BuildableName = "Pokemon.app"
-            BlueprintName = "PokemonChallenge"
-            ReferencedContainer = "container:PokemonChallenge.xcodeproj">
+            BlueprintName = "Pokemon"
+            ReferencedContainer = "container:Pokemon.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -91,8 +94,8 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "1951536F2ACF772800677A97"
             BuildableName = "Pokemon.app"
-            BlueprintName = "PokemonChallenge"
-            ReferencedContainer = "container:PokemonChallenge.xcodeproj">
+            BlueprintName = "Pokemon"
+            ReferencedContainer = "container:Pokemon.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

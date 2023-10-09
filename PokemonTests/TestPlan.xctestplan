@@ -1,37 +1,17 @@
 {
   "configurations" : [
     {
-      "id" : "8FB10286-B969-424A-A87E-F72F3C1430E4",
-      "name" : "Test Scheme Action",
+      "id" : "5F1B8D61-9C2E-4123-873C-1B4CE720D1ED",
+      "name" : "Configuration 1",
       "options" : {
 
       }
     }
   ],
   "defaultOptions" : {
-    "targetForVariableExpansion" : {
-      "containerPath" : "container:PokemonChallenge.xcodeproj",
-      "identifier" : "1951536F2ACF772800677A97",
-      "name" : "PokemonChallenge"
-    }
+    "testTimeoutsEnabled" : true
   },
   "testTargets" : [
-    {
-      "target" : {
-        "containerPath" : "container:PokemonChallenge.xcodeproj",
-        "identifier" : "195153852ACF772900677A97",
-        "name" : "PokemonChallengeTests"
-      }
-    },
-    {
-      "enabled" : false,
-      "parallelizable" : true,
-      "target" : {
-        "containerPath" : "container:PokemonChallenge.xcodeproj",
-        "identifier" : "1951538F2ACF772900677A97",
-        "name" : "PokemonChallengeUITests"
-      }
-    },
     {
       "target" : {
         "containerPath" : "container:API",
@@ -58,6 +38,21 @@
         "containerPath" : "container:Extensions",
         "identifier" : "ExtensionsTests",
         "name" : "ExtensionsTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Pokemon.xcodeproj",
+        "identifier" : "195153852ACF772900677A97",
+        "name" : "PokemonTests"
+      }
+    },
+    {
+      "enabled" : false,
+      "target" : {
+        "containerPath" : "container:Pokemon.xcodeproj",
+        "identifier" : "1951538F2ACF772900677A97",
+        "name" : "PokemonUITests"
       }
     }
   ],
