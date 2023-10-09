@@ -2,7 +2,7 @@
 //  API.swift
 //  
 //
-//  Created by Furkan MobBook on 9.10.2023.
+//  Created by Furkan Erucar on 9.10.2023.
 //
 
 import Foundation
