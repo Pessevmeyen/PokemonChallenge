@@ -116,6 +116,7 @@
 		19B5A6A62AD072ED0063E1CD /* API */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = API; sourceTree = "<group>"; };
 		19B5A6B62AD07E320063E1CD /* MainTabBarViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabBarViewController.swift; sourceTree = "<group>"; };
 		19B5A6B82AD07EA00063E1CD /* MainTabBar.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = MainTabBar.storyboard; sourceTree = "<group>"; };
+		19FB91672AD478830030796E /* PokemonChallenge.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = PokemonChallenge.xctestplan; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -194,6 +195,7 @@
 		195153892ACF772900677A97 /* PokemonChallengeTests */ = {
 			isa = PBXGroup;
 			children = (
+				19FB91672AD478830030796E /* PokemonChallenge.xctestplan */,
 				195153D62ACF7CFF00677A97 /* Favorites */,
 				195153D52ACF7CFA00677A97 /* CardDetails */,
 				195153D42ACF7CF400677A97 /* Dashboard */,

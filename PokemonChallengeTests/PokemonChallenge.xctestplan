@@ -1,0 +1,65 @@
+{
+  "configurations" : [
+    {
+      "id" : "8FB10286-B969-424A-A87E-F72F3C1430E4",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:PokemonChallenge.xcodeproj",
+      "identifier" : "1951536F2ACF772800677A97",
+      "name" : "PokemonChallenge"
+    }
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:PokemonChallenge.xcodeproj",
+        "identifier" : "195153852ACF772900677A97",
+        "name" : "PokemonChallengeTests"
+      }
+    },
+    {
+      "enabled" : false,
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:PokemonChallenge.xcodeproj",
+        "identifier" : "1951538F2ACF772900677A97",
+        "name" : "PokemonChallengeUITests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:API",
+        "identifier" : "APITests",
+        "name" : "APITests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Components",
+        "identifier" : "ComponentsTests",
+        "name" : "ComponentsTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:DataStorage",
+        "identifier" : "DataStorageTests",
+        "name" : "DataStorageTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Extensions",
+        "identifier" : "ExtensionsTests",
+        "name" : "ExtensionsTests"
+      }
+    }
+  ],
+  "version" : 1
+}
