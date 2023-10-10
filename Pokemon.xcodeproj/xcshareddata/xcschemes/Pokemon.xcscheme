@@ -39,21 +39,10 @@
             parallelizable = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "195153852ACF772900677A97"
-               BuildableName = "PokemonChallengeTests.xctest"
-               BlueprintName = "PokemonChallengeTests"
-               ReferencedContainer = "container:PokemonChallenge.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
-         <TestableReference
-            skipped = "YES"
-            parallelizable = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1951538F2ACF772900677A97"
-               BuildableName = "PokemonChallengeUITests.xctest"
-               BlueprintName = "PokemonChallengeUITests"
-               ReferencedContainer = "container:PokemonChallenge.xcodeproj">
+               BlueprintIdentifier = "1935EE652AD5EFCE00FB7E74"
+               BuildableName = "PokemonUnitTests.xctest"
+               BlueprintName = "PokemonUnitTests"
+               ReferencedContainer = "container:Pokemon.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
