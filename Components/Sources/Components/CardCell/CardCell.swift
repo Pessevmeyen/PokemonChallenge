@@ -2,12 +2,12 @@
 //  CardCell.swift
 //  
 //
-//  Created by Furkan MobBook on 7.10.2023.
+//  Created by Furkan Erucar on 7.10.2023.
 //
 
 import UIKit
 import Extensions
-import SDWebImage
+import Kingfisher
 
 public class CardCell: UICollectionViewCell {
     @IBOutlet var imageView: UIImageView!
@@ -24,7 +24,7 @@ public class CardCell: UICollectionViewCell {
     }
 
     public func setCell(viewModel: CardCell.ViewModel) {
-        imageView.sd_setImage(with: URL(string: viewModel.imageURL))
+        imageView.kf.setImage(with: URL(string: viewModel.imageURL))
         cardName.text = viewModel.pokemonName
     }
 }
