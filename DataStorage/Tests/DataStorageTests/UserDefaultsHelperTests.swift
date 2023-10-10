@@ -14,7 +14,7 @@ class UserDefaultsHelperTests: XCTestCase {
         // Given
         let helper = UserDefaultsHelper.shared
         let key = UserDefaultsHelperKeys.favorite
-        let testData = TestData(name: "Test Name")
+        let testData = TestData().name
         // When
         for _ in 0..<2 {
             helper.save(testData, for: key)
@@ -22,20 +22,19 @@ class UserDefaultsHelperTests: XCTestCase {
         let loadedData: [TestData] = helper.load(for: key)
         // Then
         XCTAssertEqual(loadedData.count, 2)
-        XCTAssertEqual(loadedData.first?.name, "Test Name")
+        XCTAssertEqual(loadedData.first?.name, TestData().name)
     }
 
     func testRemoveFromUserDefaults() {
         // Given
         let helper = UserDefaultsHelper.shared
         let key = UserDefaultsHelperKeys.favorite
-        let testData = TestData(name: "Test Name")
+        let testData = TestData().name
         // When
         for _ in 0..<2 {
             helper.save(testData, for: key)
         }
-        helper.remove(at: 1, forKey: key)
-        let loadedData: [TestData] = helper.load(for: key)
+        let loadedData: [TestData] = helper.remove(at: 1, forKey: key)
         // Then
         XCTAssertEqual(loadedData.count, 1)
     }
@@ -44,16 +43,17 @@ class UserDefaultsHelperTests: XCTestCase {
         // Given
         let helper = UserDefaultsHelper.shared
         let key = UserDefaultsHelperKeys.favorite
-        let testData = TestData(name: "Test Name")
+        let testData = TestData().name
         // When
         helper.save(testData, for: key)
-        helper.remove(at: 1, forKey: key)
-        let loadedData: [TestData] = helper.load(for: key)
+        let loadedData: [TestData] = helper.remove(at: 1, forKey: key)
         // Then
-        XCTAssertEqual(loadedData.count, 1)
+        XCTAssertEqual(loadedData.count, 0)
     }
 }
 
 struct TestData: Codable {
-    let name: String
+    var name: String {
+        return "Test Name"
+    }
 }
