@@ -56,5 +56,19 @@ enum Dashboard {
 
         struct ViewModel {}
     }
+
+    enum Alert {
+        struct Request {}
+
+        struct Response {
+            let title: String
+            let description: String
+        }
+
+        struct ViewModel {
+            let title: String
+            let description: String
+        }
+    }
 }
 // swiftlint:enable nesting

@@ -53,7 +53,12 @@ final class DashboardInteractor: DashboardBusinessLogic, DashboardDataStore {
                 }
                 presenter?.presentFilteredCards(response: .init(items: cardModels ?? []))
             case let .failure(error):
-                presenter?.presentError(with: error.localizedDescription)
+                presenter?.presentAlert(
+                    response: .init(
+                        title: "Error",
+                        description: error.localizedDescription
+                    )
+                )
             }
         }
     }
@@ -64,6 +69,16 @@ final class DashboardInteractor: DashboardBusinessLogic, DashboardDataStore {
     }
 
     func favoriteCard(request: Dashboard.FavoriteCard.Request) {
-        UserDefaultsHelper.shared.save(request.item.self, for: .favorite)
+        let item = request.item
+        UserDefaultsHelper.shared.save(item, for: .favorite)
+        let loaded: [CardCell.ViewModel] = UserDefaultsHelper.shared.load(for: .favorite)
+        print(loaded)
+        print(loaded.count)
+        presenter?.presentAlert(
+            response: .init(
+                title: "Successfully Saved",
+                description: "The Card has successfully added to favorites"
+            )
+        )
     }
 }

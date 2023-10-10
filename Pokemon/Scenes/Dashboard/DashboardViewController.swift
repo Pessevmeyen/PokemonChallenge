@@ -12,7 +12,7 @@ import Components
 protocol DashboardDisplayLogic: AnyObject {
     func displayFilteredCards(viewModel: Dashboard.Filter.ViewModel)
     func displayCardDetails()
-    func displayError(with message: String)
+    func displayAlert(alertModel: Dashboard.Alert.ViewModel)
 }
 
 final class DashboardViewController: UIViewController {
@@ -131,12 +131,14 @@ extension DashboardViewController: DashboardDisplayLogic {
         router?.routeToDetails()
     }
 
-    func displayError(with message: String) {
+    func displayAlert(alertModel: Dashboard.Alert.ViewModel) {
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
             activityIndicator.stopAnimating()
         }
         setBlurryView()
-        showAlert(title: "Error", message: message)
+        showAlert(title: alertModel.title, message: alertModel.description) {
+            self.tabBarController?.tabBar.items?[1].image = UIImage(systemName: "heart")
+        }
     }
 }

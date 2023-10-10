@@ -10,7 +10,7 @@ import Foundation
 protocol DashboardPresentationLogic: AnyObject {
     func presentFilteredCards(response: Dashboard.Filter.Response)
     func presentCardDetails()
-    func presentError(with message: String)
+    func presentAlert(response: Dashboard.Alert.Response)
 }
 
 final class DashboardPresenter: DashboardPresentationLogic {
@@ -25,7 +25,12 @@ final class DashboardPresenter: DashboardPresentationLogic {
         viewController?.displayCardDetails()
     }
 
-    func presentError(with message: String) {
-        viewController?.displayError(with: message)
+    func presentAlert(response: Dashboard.Alert.Response) {
+        viewController?.displayAlert(
+            alertModel: .init(
+                title: response.title,
+                description: response.description
+            )
+        )
     }
 }
