@@ -15,7 +15,7 @@ let package = Package(
     dependencies: [
         .package(name: "Extensions", path: "../Extensions"),
         .package(name: "API", path: "../API"),
-        .package(url: "https://github.com/SDWebImage/SDWebImage.git", from: "5.18.2")
+        .package(url: "https://github.com/onevcat/Kingfisher.git", from: "7.9.1")
     ],
     targets: [
         .target(
@@ -23,7 +23,7 @@ let package = Package(
             dependencies: [
                 "Extensions",
                 "API",
-                "SDWebImage"
+                "Kingfisher"
             ]
         ),
         .testTarget(

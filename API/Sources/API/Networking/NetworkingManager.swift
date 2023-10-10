@@ -9,18 +9,18 @@ import Foundation
 import Alamofire
 
 public protocol NetworkManagerProtocol {
-    static func fetchData<T: Decodable>(_ type: T.Type, hpValue: Int, method: HTTPMethod, completion: @escaping ((Result<T?, Error>) -> Void))
+    static func fetchData<T: Decodable>(
+        _ type: T.Type, endpoint: Endpoint, method: HTTPMethod, completion: @escaping ((Result<T?, Error>) -> Void)
+    )
 }
 
 public class NetworkingManager: NetworkManagerProtocol {
     public static func fetchData<T: Decodable>(
-        _ type: T.Type, hpValue: Int, method: HTTPMethod = .get, completion: @escaping ((Result<T?, Error>) -> Void)
+        _ type: T.Type, endpoint: Endpoint, method: HTTPMethod = .get, completion: @escaping ((Result<T?, Error>) -> Void)
     ) {
-        let baseUrl = API.getURL(with: "v1/cards?hp=gte\(hpValue)")
-
         AF.request(
-            baseUrl,
-            method: method,
+            API.getURL(with: endpoint.path),
+            method: Alamofire.HTTPMethod.get,
             parameters: nil,
             encoding: JSONEncoding.default,
             headers: HTTPHeaders.default,
@@ -31,7 +31,6 @@ public class NetworkingManager: NetworkManagerProtocol {
                 do {
                     if let data = response.data {
                         let responseData = try JSONDecoder().decode(T.self, from: data)
-                        debugPrint(responseData)
                         completion(.success(responseData))
                     }
                 } catch {
@@ -47,7 +46,9 @@ public class NetworkingManager: NetworkManagerProtocol {
 
 //TODO: - Burası usecase mi oluyor bunu dosyalama olarak nereye koymalıyım?
 public class StubNetworkManager: NetworkManagerProtocol {
-    public static func fetchData<T: Decodable>(_ type: T.Type, hpValue: Int, method: HTTPMethod = .get, completion: @escaping ((Result<T?, Error>) -> Void)) {
+    public static func fetchData<T: Decodable>(
+        _ type: T.Type, endpoint: Endpoint, method: HTTPMethod = .get, completion: @escaping ((Result<T?, Error>) -> Void)
+    ) {
         let dummyData: T? = nil
         completion(.success(dummyData))
     }

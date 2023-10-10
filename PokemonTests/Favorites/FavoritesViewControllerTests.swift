@@ -6,7 +6,7 @@
 //
 
 import XCTest
-//@testable import Pokemon
+@testable import Pokemon
 
 class FavoritesViewControllerTests: XCTestCase {
 

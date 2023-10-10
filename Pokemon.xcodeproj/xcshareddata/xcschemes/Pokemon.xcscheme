@@ -29,11 +29,8 @@
       shouldUseLaunchSchemeArgsEnv = "YES">
       <TestPlans>
          <TestPlanReference
-            reference = "container:PokemonChallenge.xctestplan"
+            reference = "container:PokemonTests/TestPlan.xctestplan"
             default = "YES">
-         </TestPlanReference>
-         <TestPlanReference
-            reference = "container:PokemonTests/TestPlan.xctestplan">
          </TestPlanReference>
       </TestPlans>
       <Testables>

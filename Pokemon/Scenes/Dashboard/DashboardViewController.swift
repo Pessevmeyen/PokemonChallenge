@@ -75,7 +75,10 @@ final class DashboardViewController: UIViewController {
     }
 
     func setBlurryView() {
-        blurView.isHidden = activityIndicator.isHidden
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            blurView.isHidden = activityIndicator.isHidden
+        }
     }
 
     @objc func handleLongPress(gesture : UILongPressGestureRecognizer!) {
@@ -129,7 +132,10 @@ extension DashboardViewController: DashboardDisplayLogic {
     }
 
     func displayError(with message: String) {
-        activityIndicator.stopAnimating()
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            activityIndicator.stopAnimating()
+        }
         setBlurryView()
         showAlert(title: "Error", message: message)
     }

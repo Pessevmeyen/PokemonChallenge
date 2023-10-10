@@ -7,7 +7,7 @@
 
 import UIKit
 import Extensions
-import SDWebImage
+import Kingfisher
 
 public class CardCell: UICollectionViewCell {
     @IBOutlet var imageView: UIImageView!
@@ -24,7 +24,7 @@ public class CardCell: UICollectionViewCell {
     }
 
     public func setCell(viewModel: CardCell.ViewModel) {
-        imageView.sd_setImage(with: URL(string: viewModel.imageURL))
+        imageView.kf.setImage(with: URL(string: viewModel.imageURL))
         cardName.text = viewModel.pokemonName
     }
 }

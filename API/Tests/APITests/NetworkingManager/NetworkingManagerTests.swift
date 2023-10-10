@@ -14,7 +14,7 @@ class NetworkingManagerTests: XCTestCase {
         let hpValue = 100
         let expectedResult: Result<PokemonResponse?, Error> = .success(PokemonResponse(cards: setCards()))
 
-        StubNetworkManager.fetchData(PokemonResponse.self, hpValue: hpValue) { result in
+        StubNetworkManager.fetchData(PokemonResponse.self, endpoint: .getCards(request: PokemonRequest(health: hpValue))) { result in
             switch result {
             case .success:
                 XCTAssertNotNil(expectedResult)

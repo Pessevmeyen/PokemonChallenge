@@ -6,7 +6,7 @@
 //
 
 import UIKit
-import SDWebImage
+import Kingfisher
 
 protocol CardDetailsDisplayLogic: AnyObject {
     func displayUIElements(viewModel: CardDetails.Fetch.ViewModel)
@@ -56,7 +56,7 @@ final class CardDetailsViewController: UIViewController {
 
 extension CardDetailsViewController: CardDetailsDisplayLogic {
     func displayUIElements(viewModel: CardDetails.Fetch.ViewModel) {
-        imageView.sd_setImage(with: URL(string: viewModel.imageURL))
+        imageView.kf.setImage(with: URL(string: viewModel.imageURL))
         artistName.text = viewModel.artistName
         pokemonName.text = viewModel.pokemonName
     }
