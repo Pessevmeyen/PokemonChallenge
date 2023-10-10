@@ -99,10 +99,7 @@ extension DashboardViewController: UISearchBarDelegate {
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
         activityIndicator.startAnimating()
         setBlurryView()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
-            guard let self else { return }
-            interactor?.filterCards(request: .init(searchedHealth: searchText))
-        }
+        interactor?.filterCards(request: .init(searchedHealth: searchText))
     }
 
     func searchBar(_ searchBar: UISearchBar, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {

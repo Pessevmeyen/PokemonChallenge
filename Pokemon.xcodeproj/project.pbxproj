@@ -40,13 +40,15 @@
 		195153D12ACF783800677A97 /* FavoritesModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153CA2ACF783800677A97 /* FavoritesModels.swift */; };
 		195153D22ACF783800677A97 /* FavoritesWorker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153CB2ACF783800677A97 /* FavoritesWorker.swift */; };
 		195153D32ACF783800677A97 /* FavoritesRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153CC2ACF783800677A97 /* FavoritesRouter.swift */; };
+		1988B9A72AD604AD008143B9 /* FavoritesRouterSpy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1988B9A62AD604AD008143B9 /* FavoritesRouterSpy.swift */; };
+		1988B9A92AD609B2008143B9 /* DashboardViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1988B9A82AD609B2008143B9 /* DashboardViewControllerTests.swift */; };
+		1988B9AC2AD609E0008143B9 /* DashboardRouterSpy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1988B9AB2AD609E0008143B9 /* DashboardRouterSpy.swift */; };
 		19B5A6A42AD0706C0063E1CD /* Extensions in Resources */ = {isa = PBXBuildFile; fileRef = 19B5A6A32AD0706B0063E1CD /* Extensions */; };
 		19B5A6B42AD07C100063E1CD /* API in Resources */ = {isa = PBXBuildFile; fileRef = 19B5A6A62AD072ED0063E1CD /* API */; };
 		19B5A6B72AD07E320063E1CD /* MainTabBarViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B5A6B62AD07E320063E1CD /* MainTabBarViewController.swift */; };
 		19B5A6B92AD07EA00063E1CD /* MainTabBar.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 19B5A6B82AD07EA00063E1CD /* MainTabBar.storyboard */; };
 		19B5A6BC2AD0F17F0063E1CD /* API in Frameworks */ = {isa = PBXBuildFile; productRef = 19B5A6BB2AD0F17F0063E1CD /* API */; };
 		19B5A6BE2AD0F17F0063E1CD /* Extensions in Frameworks */ = {isa = PBXBuildFile; productRef = 19B5A6BD2AD0F17F0063E1CD /* Extensions */; };
-		19C660D02AD5F48E0040AC59 /* TestPlan.xctestplan in Resources */ = {isa = PBXBuildFile; fileRef = 19C660CF2AD5F48E0040AC59 /* TestPlan.xctestplan */; };
 		19C660D52AD5F5620040AC59 /* FavoritesViewControllerUnitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19C660D42AD5F5620040AC59 /* FavoritesViewControllerUnitTests.swift */; };
 		19D2B8242AD534740048AAE5 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 19D2B8232AD534740048AAE5 /* Kingfisher */; };
 /* End PBXBuildFile section */
@@ -99,11 +101,14 @@
 		195153CA2ACF783800677A97 /* FavoritesModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesModels.swift; sourceTree = "<group>"; };
 		195153CB2ACF783800677A97 /* FavoritesWorker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesWorker.swift; sourceTree = "<group>"; };
 		195153CC2ACF783800677A97 /* FavoritesRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesRouter.swift; sourceTree = "<group>"; };
+		1988B9A42AD6033E008143B9 /* XCTestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = file; name = XCTestPlan.xctestplan; path = PokemonUnitTests/XCTestPlan.xctestplan; sourceTree = SOURCE_ROOT; };
+		1988B9A62AD604AD008143B9 /* FavoritesRouterSpy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesRouterSpy.swift; sourceTree = "<group>"; };
+		1988B9A82AD609B2008143B9 /* DashboardViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewControllerTests.swift; sourceTree = "<group>"; };
+		1988B9AB2AD609E0008143B9 /* DashboardRouterSpy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardRouterSpy.swift; sourceTree = "<group>"; };
 		19B5A6A32AD0706B0063E1CD /* Extensions */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Extensions; sourceTree = "<group>"; };
 		19B5A6A62AD072ED0063E1CD /* API */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = API; sourceTree = "<group>"; };
 		19B5A6B62AD07E320063E1CD /* MainTabBarViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabBarViewController.swift; sourceTree = "<group>"; };
 		19B5A6B82AD07EA00063E1CD /* MainTabBar.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = MainTabBar.storyboard; sourceTree = "<group>"; };
-		19C660CF2AD5F48E0040AC59 /* TestPlan.xctestplan */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = TestPlan.xctestplan; path = ../../../.Trash/TestPlan.xctestplan; sourceTree = "<group>"; };
 		19C660D42AD5F5620040AC59 /* FavoritesViewControllerUnitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewControllerUnitTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -134,6 +139,7 @@
 		1935EE672AD5EFCF00FB7E74 /* PokemonUnitTests */ = {
 			isa = PBXGroup;
 			children = (
+				1988B9A42AD6033E008143B9 /* XCTestPlan.xctestplan */,
 				19C660D32AD5F4DF0040AC59 /* Favorites */,
 				19C660D22AD5F4DA0040AC59 /* CardDetails */,
 				19C660D12AD5F4CE0040AC59 /* Dashboard */,
@@ -176,7 +182,6 @@
 				195153792ACF772800677A97 /* Main.storyboard */,
 				1951537C2ACF772900677A97 /* Assets.xcassets */,
 				1951537E2ACF772900677A97 /* LaunchScreen.storyboard */,
-				19C660CF2AD5F48E0040AC59 /* TestPlan.xctestplan */,
 				195153812ACF772900677A97 /* Info.plist */,
 			);
 			path = Pokemon;
@@ -253,6 +258,22 @@
 			path = Favorites;
 			sourceTree = "<group>";
 		};
+		1988B9A52AD6049A008143B9 /* Spy */ = {
+			isa = PBXGroup;
+			children = (
+				1988B9A62AD604AD008143B9 /* FavoritesRouterSpy.swift */,
+			);
+			path = Spy;
+			sourceTree = "<group>";
+		};
+		1988B9AA2AD609B7008143B9 /* Spy */ = {
+			isa = PBXGroup;
+			children = (
+				1988B9AB2AD609E0008143B9 /* DashboardRouterSpy.swift */,
+			);
+			path = Spy;
+			sourceTree = "<group>";
+		};
 		19B5A6B52AD07DBE0063E1CD /* MainTabBar */ = {
 			isa = PBXGroup;
 			children = (
@@ -272,6 +293,8 @@
 		19C660D12AD5F4CE0040AC59 /* Dashboard */ = {
 			isa = PBXGroup;
 			children = (
+				1988B9AA2AD609B7008143B9 /* Spy */,
+				1988B9A82AD609B2008143B9 /* DashboardViewControllerTests.swift */,
 			);
 			path = Dashboard;
 			sourceTree = "<group>";
@@ -287,6 +310,7 @@
 		19C660D32AD5F4DF0040AC59 /* Favorites */ = {
 			isa = PBXGroup;
 			children = (
+				1988B9A52AD6049A008143B9 /* Spy */,
 				19C660D42AD5F5620040AC59 /* FavoritesViewControllerUnitTests.swift */,
 			);
 			path = Favorites;
@@ -394,7 +418,6 @@
 			files = (
 				191FBC522AD2EF2F00EC2F48 /* DataStorage in Resources */,
 				19186FDE2AD158D7003147F9 /* Components in Resources */,
-				19C660D02AD5F48E0040AC59 /* TestPlan.xctestplan in Resources */,
 				19B5A6B92AD07EA00063E1CD /* MainTabBar.storyboard in Resources */,
 				19B5A6B42AD07C100063E1CD /* API in Resources */,
 				195153BF2ACF782C00677A97 /* CardDetails.storyboard in Resources */,
@@ -415,7 +438,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				19C660D52AD5F5620040AC59 /* FavoritesViewControllerUnitTests.swift in Sources */,
+				1988B9A72AD604AD008143B9 /* FavoritesRouterSpy.swift in Sources */,
+				1988B9AC2AD609E0008143B9 /* DashboardRouterSpy.swift in Sources */,
 				1935EE692AD5EFCF00FB7E74 /* CardDetailsViewControllerTests.swift in Sources */,
+				1988B9A92AD609B2008143B9 /* DashboardViewControllerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -533,7 +559,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -599,7 +625,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
