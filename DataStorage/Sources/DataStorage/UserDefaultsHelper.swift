@@ -35,7 +35,8 @@ public final class UserDefaultsHelper {
         if let savedData = UserDefaults.standard.array(forKey: key.rawValue) as? [Data] {
             return savedData.compactMap { data in
                 do {
-                    return try JSONDecoder().decode(T.self, from: data)
+                    let decodedData = try JSONDecoder().decode(T.self, from: data)
+                    return decodedData
                 } catch {
                     print("Error loading data: \(error)")
                     return nil
@@ -50,11 +51,12 @@ public final class UserDefaultsHelper {
     /// - Parameters:
     ///   - index: The index of the value to be removed.
     ///   - key: The key under which the values are saved.
-    public func remove(at index: Int, forKey key: UserDefaultsHelperKeys) {
+    public func remove<T: Codable>(at index: Int, forKey key: UserDefaultsHelperKeys) -> [T] {
         var savedData = UserDefaults.standard.array(forKey: key.rawValue) as? [Data] ?? []
-        guard index >= 0 && index < savedData.count else { return }
+        guard index < savedData.count else { return [] }
         savedData.remove(at: index)
         UserDefaults.standard.set(savedData, forKey: key.rawValue)
+        return load(for: .favorite)
     }
 }
 
