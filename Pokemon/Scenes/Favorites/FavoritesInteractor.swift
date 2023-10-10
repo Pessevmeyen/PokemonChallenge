@@ -28,7 +28,12 @@ final class FavoritesInteractor: FavoritesBusinessLogic, FavoritesDataStore {
 
     func fetchFavoritedCards() {
         cardModels = UserDefaultsHelper.shared.load(for: .favorite)
-        presenter?.presentFavoritedCards(response: .init(items: cardModels ?? []))
+        presenter?.presentFavoritedCards(
+            response: .init(
+                items: cardModels ?? [],
+                isUnFavorited: false
+            )
+        )
     }
 
     func arrangeRoutable(request: Favorites.SelectedCard.Request) {
@@ -37,8 +42,16 @@ final class FavoritesInteractor: FavoritesBusinessLogic, FavoritesDataStore {
     }
 
     func unFavoriteCard(request: Favorites.SelectedCard.Request) {
-        UserDefaultsHelper.shared.remove(at: request.index, forKey: .favorite)
-        cardModels = UserDefaultsHelper.shared.load(for: .favorite)
-        presenter?.presentFavoritedCards(response: .init(items: cardModels ?? []))
+        let updatedCards: [CardCell.ViewModel] = UserDefaultsHelper.shared.remove(
+            at: request.index,
+            forKey: .favorite
+        )
+        cardModels = updatedCards
+        presenter?.presentFavoritedCards(
+            response: .init(
+                items: cardModels ?? [],
+                isUnFavorited: true
+            )
+        )
     }
 }

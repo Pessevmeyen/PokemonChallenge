@@ -17,7 +17,12 @@ final class FavoritesPresenter: FavoritesPresentationLogic {
     weak var viewController: FavoritesDisplayLogic?
 
     func presentFavoritedCards(response: Favorites.FavoritedCards.Response) {
-        viewController?.displayFavoritedCards(viewModel: .init(items: response.items))
+        viewController?.displayFavoritedCards(
+            viewModel: .init(
+                items: response.items,
+                isUnFavorited: response.isUnFavorited
+            )
+        )
     }
 
     func presentCardDetails() {

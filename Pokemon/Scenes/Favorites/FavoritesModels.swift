@@ -15,10 +15,12 @@ enum Favorites {
 
         struct Response {
             let items: [CardCell.ViewModel]
+            let isUnFavorited: Bool
         }
 
         struct ViewModel {
             var items: [CardCell.ViewModel]
+            let isUnFavorited: Bool
         }
     }
 
