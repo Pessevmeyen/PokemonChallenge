@@ -1,11 +1,11 @@
-// swift-tools-version: 5.8
+// swift-tools-version: 5.7
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
 
 let package = Package(
     name: "Components",
-    platforms: [.iOS(.v15)],
+    platforms: [.iOS(.v14)],
     products: [
         .library(
             name: "Components",
@@ -15,7 +15,7 @@ let package = Package(
     dependencies: [
         .package(name: "Extensions", path: "../Extensions"),
         .package(name: "API", path: "../API"),
-        .package(url: "https://github.com/onevcat/Kingfisher.git", from: "7.9.1")
+        .package(url: "https://github.com/onevcat/Kingfisher.git", from: "7.0.0")
     ],
     targets: [
         .target(

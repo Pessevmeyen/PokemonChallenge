@@ -14,6 +14,6 @@ protocol DashboardWorkingLogic: AnyObject {
 
 final class DashboardWorker: DashboardWorkingLogic {
     func getPokemons(request: PokemonRequest, completion: @escaping ((Result<PokemonResponse?, Error>) -> Void)) {
-        NetworkingManager.getCards(request: request, completion: completion)
+        NetworkingManager.fetchData(PokemonResponse.self, endpoint: .getCards(request: request), completion: completion)
     }
 }

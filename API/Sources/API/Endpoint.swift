@@ -14,9 +14,6 @@ public protocol EndpointProtocol {
 
 public enum HTTPMethod: String {
     case get = "GET"
-    case post = "POST"
-    case delete = "DELETE"
-    case patch = "PATCH"
 }
 
 public enum Endpoint {
@@ -27,9 +24,8 @@ extension Endpoint: EndpointProtocol {
 
     public var path: String {
         switch self {
-        case .getCards(request: let response):
-            return "v1/cards?hp=gte\((response.health) ?? 0)"
+        case .getCards(request: let request):
+            return "v1/cards?hp=gte\((request.health) ?? 0)"
         }
     }
 }
-

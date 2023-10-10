@@ -10,17 +10,17 @@ import Alamofire
 
 public protocol NetworkManagerProtocol {
     static func fetchData<T: Decodable>(
-        _ type: T.Type, endpoint: Endpoint, method: HTTPMethod, completion: @escaping ((Result<T?, Error>) -> Void)
+        _ type: T.Type, endpoint: Endpoint, method: Alamofire.HTTPMethod, completion: @escaping ((Result<T?, Error>) -> Void)
     )
 }
 
 public class NetworkingManager: NetworkManagerProtocol {
     public static func fetchData<T: Decodable>(
-        _ type: T.Type, endpoint: Endpoint, method: HTTPMethod = .get, completion: @escaping ((Result<T?, Error>) -> Void)
+        _ type: T.Type, endpoint: Endpoint, method: Alamofire.HTTPMethod = .get, completion: @escaping ((Result<T?, Error>) -> Void)
     ) {
         AF.request(
             API.getURL(with: endpoint.path),
-            method: Alamofire.HTTPMethod.get,
+            method: method,
             parameters: nil,
             encoding: JSONEncoding.default,
             headers: HTTPHeaders.default,
@@ -47,7 +47,7 @@ public class NetworkingManager: NetworkManagerProtocol {
 //TODO: - Burası usecase mi oluyor bunu dosyalama olarak nereye koymalıyım?
 public class StubNetworkManager: NetworkManagerProtocol {
     public static func fetchData<T: Decodable>(
-        _ type: T.Type, endpoint: Endpoint, method: HTTPMethod = .get, completion: @escaping ((Result<T?, Error>) -> Void)
+        _ type: T.Type, endpoint: Endpoint, method: Alamofire.HTTPMethod = .get, completion: @escaping ((Result<T?, Error>) -> Void)
     ) {
         let dummyData: T? = nil
         completion(.success(dummyData))
