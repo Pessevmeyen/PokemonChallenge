@@ -2,7 +2,7 @@
 //  Constants.swift
 //  Pokemon
 //
-//  Created by Furkan MobBook on 11.10.2023.
+//  Created by Furkan Erucar on 11.10.2023.
 //
 
 import Foundation

@@ -1,3 +1,10 @@
+//
+//  NetworkingManagerTests.swift
+//
+//
+//  Created by Furkan Erucar on 10.10.2023.
+//
+
 import XCTest
 @testable import DataStorage
 
