@@ -31,6 +31,7 @@ public class NetworkingManager: NetworkManagerProtocol {
                 do {
                     if let data = response.data {
                         let responseData = try JSONDecoder().decode(T.self, from: data)
+                        debugPrint(responseData)
                         completion(.success(responseData))
                     }
                 } catch {
