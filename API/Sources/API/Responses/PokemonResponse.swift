@@ -1,5 +1,5 @@
 //
-//  File.swift
+//  PokemonResponse.swift
 //  
 //
 //  Created by Furkan Erucar on 7.10.2023.
@@ -31,7 +31,7 @@ public struct Card: Codable, Equatable {
         case id = "id"
         case name = "name"
         case imageUrl = "imageUrl"
-        case imageUrlHighResolution = "imageUrlHighResolution"
+        case imageUrlHighResolution = "imageUrlHiRes"
         case hp = "hp"
         case artist = "artist"
     }

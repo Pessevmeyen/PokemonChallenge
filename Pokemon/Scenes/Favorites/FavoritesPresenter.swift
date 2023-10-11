@@ -20,7 +20,9 @@ final class FavoritesPresenter: FavoritesPresentationLogic {
         viewController?.displayFavoritedCards(
             viewModel: .init(
                 items: response.items,
-                isUnFavorited: response.isUnFavorited
+                isUnFavorited: response.isUnFavorited,
+                title: response.isUnFavorited ? "Successfully Unfavorited" : "",
+                description: response.isUnFavorited ? "The Card successfully removed from favorites" : ""
             )
         )
     }

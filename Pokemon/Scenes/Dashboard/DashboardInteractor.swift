@@ -71,9 +71,6 @@ final class DashboardInteractor: DashboardBusinessLogic, DashboardDataStore {
     func favoriteCard(request: Dashboard.FavoriteCard.Request) {
         let item = request.item
         UserDefaultsHelper.shared.save(item, for: .favorite)
-        let loaded: [CardCell.ViewModel] = UserDefaultsHelper.shared.load(for: .favorite)
-        print(loaded)
-        print(loaded.count)
         presenter?.presentAlert(
             response: .init(
                 title: "Successfully Saved",

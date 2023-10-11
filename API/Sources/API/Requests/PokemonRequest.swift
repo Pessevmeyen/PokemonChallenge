@@ -1,5 +1,5 @@
 //
-//  File.swift
+//  PokemonRequest.swift
 //  
 //
 //  Created by Furkan Erucar on 8.10.2023.

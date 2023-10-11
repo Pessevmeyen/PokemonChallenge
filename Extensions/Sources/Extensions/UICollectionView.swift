@@ -1,5 +1,5 @@
 //
-//  File.swift
+//  UICollectionView.swift
 //  
 //
 //  Created by Furkan Erucar on 7.10.2023.
