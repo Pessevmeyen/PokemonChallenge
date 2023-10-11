@@ -13,15 +13,12 @@ final class DashboardWorkerSpy: DashboardWorkingLogic {
     func getPokemons(
         request: PokemonRequest, completion: @escaping ((Result<PokemonResponse?, Error>) -> Void)
     ) {
-        StubNetworkManager.fetchData(
-            PokemonResponse.self,
-            endpoint: .getCards(request: .init(health: 100))
-        ) { [weak self] result in
+        MockService.readObject(from: "PokemonResponse") { (result: Result<PokemonResponse?, Error>) in
             switch result {
-            case let .success(success):
-                completion(.success(success))
-            case let .failure(error):
-                completion(.failure(error))
+            case let .success(response):
+                completion(.success(response))
+            case .failure(let failure):
+                completion(.failure(failure))
             }
         }
     }

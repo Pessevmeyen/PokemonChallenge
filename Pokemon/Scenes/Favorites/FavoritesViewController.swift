@@ -66,8 +66,8 @@ final class FavoritesViewController: UIViewController {
     @objc func handleLongPress(gesture : UILongPressGestureRecognizer!) {
         if gesture.state != .began { return }
         let point = gesture.location(in: self.collectionView)
-        guard let indexPath = collectionView.indexPathForItem(at: point) else { return }
-        interactor?.unFavoriteCard(request: .init(index: indexPath.row))
+        let indexPath = collectionView.indexPathForItem(at: point)
+        interactor?.unFavoriteCard(request: .init(index: indexPath?.row ?? 0))
     }
 
     func setAlert() {

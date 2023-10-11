@@ -1,0 +1,176 @@
+{
+    "cards": [
+        {
+            "id": "swsh4-175",
+            "name": "Drapion V",
+            "nationalPokedexNumber": 452,
+            "imageUrl": "https://images.pokemontcg.io/swsh4/175.png",
+            "imageUrlHiRes": "https://images.pokemontcg.io/swsh4/175_hires.png",
+            "types": [
+                "Darkness"
+            ],
+            "supertype": "Pokémon",
+            "subtype": "V",
+            "hp": "210",
+            "retreatCost": [
+                "Colorless",
+                "Colorless",
+                "Colorless"
+            ],
+            "convertedRetreatCost": 3,
+            "number": "175",
+            "artist": "Eske Yoshinob",
+            "rarity": "Rare Holo V",
+            "series": "Sword & Shield",
+            "set": "Vivid Voltage",
+            "setCode": "swsh4",
+            "text": [
+                "V rule: When your Pokémon V is Knocked Out, your opponent takes 2 Prize cards."
+            ],
+            "attacks": [
+                {
+                    "cost": [
+                        "Darkness",
+                        "Colorless",
+                        "Colorless"
+                    ],
+                    "name": "Wrack Down",
+                    "text": "",
+                    "damage": "70",
+                    "convertedEnergyCost": 3
+                },
+                {
+                    "cost": [
+                        "Darkness",
+                        "Colorless",
+                        "Colorless",
+                        "Colorless"
+                    ],
+                    "name": "Hazardous Claws",
+                    "text": "Discard 2 Energy from this Pokémon. Your opponent's Active Pokémon is now Paralyzed and Poisoned.",
+                    "damage": "130",
+                    "convertedEnergyCost": 4
+                }
+            ],
+            "weaknesses": [
+                {
+                    "type": "Fighting",
+                    "value": "×2"
+                }
+            ]
+        },
+        {
+            "id": "pl2-103",
+            "name": "Alakazam 4",
+            "nationalPokedexNumber": 65,
+            "imageUrl": "https://images.pokemontcg.io/pl2/103.png",
+            "imageUrlHiRes": "https://images.pokemontcg.io/pl2/103_hires.png",
+            "types": [
+                "Psychic"
+            ],
+            "supertype": "Pokémon",
+            "subtype": "Level Up",
+            "ability": {
+                "name": "Damage Switch",
+                "text": "As often as you like during your turn (before your attack), you may move 1 damage counter from 1 of your Pokémon SP to another of your Pokémon SP. This power can't be used if Alakazam 4 is affected by a Special Condition.",
+                "type": "Poké-Power"
+            },
+            "hp": "100",
+            "retreatCost": [
+                "Colorless",
+                "Colorless"
+            ],
+            "convertedRetreatCost": 2,
+            "number": "103",
+            "artist": "Ryo Ueda",
+            "rarity": "Rare Holo Lv.X",
+            "series": "Platinum",
+            "set": "Rising Rivals",
+            "setCode": "pl2",
+            "text": [
+                "Put this card onto your Active Alakazam 4. Alakazam 4 LV.X can use any attack, Poké-Power, or Poké-Body from its previous Level."
+            ],
+            "attacks": [
+                {
+                    "cost": [
+                        "Psychic",
+                        "Psychic",
+                        "Colorless"
+                    ],
+                    "name": "Mind Shock",
+                    "text": "This attack's damage isn't affected by Weakness or Resistance.",
+                    "damage": "50",
+                    "convertedEnergyCost": 3
+                }
+            ],
+            "weaknesses": [
+                {
+                    "type": "Psychic",
+                    "value": "×2"
+                }
+            ]
+        },
+        {
+            "id": "ex8-100",
+            "name": "Hariyama ex",
+            "nationalPokedexNumber": 297,
+            "imageUrl": "https://images.pokemontcg.io/ex8/100.png",
+            "imageUrlHiRes": "https://images.pokemontcg.io/ex8/100_hires.png",
+            "types": [
+                "Fighting"
+            ],
+            "supertype": "Pokémon",
+            "subtype": "EX",
+            "evolvesFrom": "Makuhita",
+            "ability": {
+                "name": "Commanding Aura",
+                "text": "As long as Hariyama ex is your Active Pokémon, your opponent can't play any Stadium cards from his or her hand.",
+                "type": "Poké-Body"
+            },
+            "hp": "110",
+            "retreatCost": [
+                "Colorless",
+                "Colorless"
+            ],
+            "convertedRetreatCost": 2,
+            "number": "100",
+            "artist": "Ryo Ueda",
+            "rarity": "Rare Holo EX",
+            "series": "EX",
+            "set": "Deoxys",
+            "setCode": "ex8",
+            "text": [
+                "When Pokémon-ex has been Knocked Out, your opponent takes 2 Prize cards."
+            ],
+            "attacks": [
+                {
+                    "cost": [
+                        "Fighting",
+                        "Colorless"
+                    ],
+                    "name": "Knock Off",
+                    "text": "Choose 1 card from your opponent's hand without looking and discard it.",
+                    "damage": "40",
+                    "convertedEnergyCost": 2
+                },
+                {
+                    "cost": [
+                        "Fighting",
+                        "Fighting",
+                        "Colorless"
+                    ],
+                    "name": "Pivot Throw",
+                    "text": "During your opponent's next turn, any damage done to Hariyama ex by attacks is increased by 10 (before applying Weakness and Resistance).",
+                    "damage": "80",
+                    "convertedEnergyCost": 3
+                }
+            ],
+            "weaknesses": [
+                {
+                    "type": "Psychic",
+                    "value": "×2"
+                }
+            ]
+        }
+    ]
+}

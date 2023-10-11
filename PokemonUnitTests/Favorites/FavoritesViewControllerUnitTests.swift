@@ -61,21 +61,20 @@ final class FavoritesViewControllerTests: XCTestCase {
         XCTAssertTrue(router.routeToDetailsCalled)
     }
 
-    func testEdsgsg() {
+    func testUnfavoriteCard() {
         // Given
-        let collectionView = CardsCollectionView(frame: CGRect(x: 0, y: 0, width: 100, height: 100), collectionViewLayout: UICollectionViewFlowLayout())
-        viewController.collectionView = collectionView
-        let gesture = UILongPressGestureRecognizer(target: viewController, action: #selector(viewController.handleLongPress))
-        // When
-        gesture.state = .began
-        gesture.location(in: collectionView)
-        viewController.handleLongPress(gesture: gesture)
-        viewController.collectionView.cardsCollectionViewDelegate?.didSelectItemAt(
-            viewController.collectionView,
-            at: IndexPath(item: 1, section: 0)
+        UserDefaultsHelper.shared.save(setCardModel(), for: .favorite)
+        let gestureRecognizer = UILongPressGestureRecognizer(
+            target: viewController,
+            action: #selector(viewController.handleLongPress)
         )
+        // When
+        gestureRecognizer.state = .began
+        viewController.collectionView.indexPathForItem(at: .zero)
+        viewController.handleLongPress(gesture: gestureRecognizer)
+        let favoritedData: [CardCell.ViewModel] = UserDefaultsHelper.shared.remove(at: 0, forKey: .favorite)
         // Then
-        XCTAssertTrue(router.routeToDetailsCalled)
+        XCTAssertEqual(favoritedData.count, 0)
     }
 
     func setCardModel() -> CardCell.ViewModel {

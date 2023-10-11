@@ -49,7 +49,7 @@ final class DashboardViewControllerTests: XCTestCase {
         searchBar.text = "302"
         viewController.searchBar(searchBar, textDidChange: searchBar.text ?? "")
         // Then
-        XCTAssertTrue(viewController.activityIndicator.isHidden)
+        XCTAssertEqual(viewController.viewModel?.items?.count, 3)
     }
 
     func testSearchBarOnlyAllowsIntegerCharacters() {

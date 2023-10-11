@@ -14,6 +14,9 @@
 		191FBC522AD2EF2F00EC2F48 /* DataStorage in Resources */ = {isa = PBXBuildFile; fileRef = 191FBC4F2AD2EDBC00EC2F48 /* DataStorage */; };
 		192D52A32AD6E0E40047F934 /* DashboardWorkerSpy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192D52A22AD6E0E40047F934 /* DashboardWorkerSpy.swift */; };
 		1935EE692AD5EFCF00FB7E74 /* CardDetailsViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1935EE682AD5EFCF00FB7E74 /* CardDetailsViewControllerTests.swift */; };
+		194A1DE52AD72F8B00252777 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 194A1DE42AD72F8B00252777 /* Constants.swift */; };
+		194A1DE82AD73AD800252777 /* PokemonResponse.json in Resources */ = {isa = PBXBuildFile; fileRef = 194A1DE72AD73AD800252777 /* PokemonResponse.json */; };
+		194A1DEA2AD73DA000252777 /* MockService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 194A1DE92AD73DA000252777 /* MockService.swift */; };
 		195153742ACF772800677A97 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153732ACF772800677A97 /* AppDelegate.swift */; };
 		195153762ACF772800677A97 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153752ACF772800677A97 /* SceneDelegate.swift */; };
 		1951537D2ACF772900677A97 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1951537C2ACF772900677A97 /* Assets.xcassets */; };
@@ -68,6 +71,9 @@
 		192D52A22AD6E0E40047F934 /* DashboardWorkerSpy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardWorkerSpy.swift; sourceTree = "<group>"; };
 		1935EE662AD5EFCE00FB7E74 /* PokemonUnitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PokemonUnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1935EE682AD5EFCF00FB7E74 /* CardDetailsViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardDetailsViewControllerTests.swift; sourceTree = "<group>"; };
+		194A1DE42AD72F8B00252777 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		194A1DE72AD73AD800252777 /* PokemonResponse.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = PokemonResponse.json; sourceTree = "<group>"; };
+		194A1DE92AD73DA000252777 /* MockService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockService.swift; sourceTree = "<group>"; };
 		195153702ACF772800677A97 /* Pokemon Test.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Pokemon Test.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		195153732ACF772800677A97 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		195153752ACF772800677A97 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -138,11 +144,21 @@
 			isa = PBXGroup;
 			children = (
 				1988B9A42AD6033E008143B9 /* XCTestPlan.xctestplan */,
+				194A1DE62AD73AB900252777 /* MockResponses */,
 				19C660D32AD5F4DF0040AC59 /* Favorites */,
 				19C660D22AD5F4DA0040AC59 /* CardDetails */,
 				19C660D12AD5F4CE0040AC59 /* Dashboard */,
+				194A1DE92AD73DA000252777 /* MockService.swift */,
 			);
 			path = PokemonUnitTests;
+			sourceTree = "<group>";
+		};
+		194A1DE62AD73AB900252777 /* MockResponses */ = {
+			isa = PBXGroup;
+			children = (
+				194A1DE72AD73AD800252777 /* PokemonResponse.json */,
+			);
+			path = MockResponses;
 			sourceTree = "<group>";
 		};
 		195153672ACF772800677A97 = {
@@ -176,6 +192,7 @@
 				195153A62ACF776400677A97 /* Scenes */,
 				195153732ACF772800677A97 /* AppDelegate.swift */,
 				195153752ACF772800677A97 /* SceneDelegate.swift */,
+				194A1DE42AD72F8B00252777 /* Constants.swift */,
 				1951537C2ACF772900677A97 /* Assets.xcassets */,
 				1951537E2ACF772900677A97 /* LaunchScreen.storyboard */,
 				195153812ACF772900677A97 /* Info.plist */,
@@ -406,6 +423,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				194A1DE82AD73AD800252777 /* PokemonResponse.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -435,6 +453,7 @@
 			files = (
 				19C660D52AD5F5620040AC59 /* FavoritesViewControllerUnitTests.swift in Sources */,
 				1988B9A72AD604AD008143B9 /* FavoritesRouterSpy.swift in Sources */,
+				194A1DEA2AD73DA000252777 /* MockService.swift in Sources */,
 				1988B9AC2AD609E0008143B9 /* DashboardRouterSpy.swift in Sources */,
 				192D52A32AD6E0E40047F934 /* DashboardWorkerSpy.swift in Sources */,
 				1935EE692AD5EFCF00FB7E74 /* CardDetailsViewControllerTests.swift in Sources */,
@@ -447,6 +466,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				195153CF2ACF783800677A97 /* FavoritesPresenter.swift in Sources */,
+				194A1DE52AD72F8B00252777 /* Constants.swift in Sources */,
 				195153C22ACF782C00677A97 /* CardDetailsInteractor.swift in Sources */,
 				19B5A6B72AD07E320063E1CD /* MainTabBarViewController.swift in Sources */,
 				195153C02ACF782C00677A97 /* CardDetailsViewController.swift in Sources */,
