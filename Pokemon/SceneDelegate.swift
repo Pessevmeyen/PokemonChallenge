@@ -11,7 +11,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
 
-
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
         // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
@@ -19,65 +18,50 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let _ = (scene as? UIWindowScene) else { return }
         setInitialController(with: window)
     }
-
-    func sceneDidDisconnect(_ scene: UIScene) {
-        // Called as the scene is being released by the system.
-        // This occurs shortly after the scene enters the background, or when its session is discarded.
-        // Release any resources associated with this scene that can be re-created the next time the scene connects.
-        // The scene may re-connect later, as its session was not necessarily discarded (see `application:didDiscardSceneSessions` instead).
-    }
-
-    func sceneDidBecomeActive(_ scene: UIScene) {
-        // Called when the scene has moved from an inactive state to an active state.
-        // Use this method to restart any tasks that were paused (or not yet started) when the scene was inactive.
-    }
-
-    func sceneWillResignActive(_ scene: UIScene) {
-        // Called when the scene will move from an active state to an inactive state.
-        // This may occur due to temporary interruptions (ex. an incoming phone call).
-    }
-
-    func sceneWillEnterForeground(_ scene: UIScene) {
-        // Called as the scene transitions from the background to the foreground.
-        // Use this method to undo the changes made on entering the background.
-    }
-
-    func sceneDidEnterBackground(_ scene: UIScene) {
-        // Called as the scene transitions from the foreground to the background.
-        // Use this method to save data, release shared resources, and store enough scene-specific state information
-        // to restore the scene back to its current state.
-    }
 }
 
 extension SceneDelegate {
     func setInitialController(with window: UIWindow?) {
         let mainTabBarController = MainTabBarViewController()
-
-        let dashboardStoryboard = UIStoryboard(name: "Dashboard", bundle: nil)
-        let favoritesStoryboard = UIStoryboard(name: "Favorites", bundle: nil)
-
-        let dashboardViewController = dashboardStoryboard.instantiateInitialViewController() as! DashboardViewController
-        let dashboardNavigationController = UINavigationController(rootViewController: dashboardViewController)
-        dashboardNavigationController.topViewController?.title = "Dashboard"
-        dashboardNavigationController.tabBarItem = UITabBarItem(
-            title: "Dashboard",
-            image: UIImage(systemName: "house"),
-            selectedImage: UIImage(systemName: "house.fill")
+        let dashboardViewController = createTabBarItem(
+            viewController: DashboardViewController.self,
+            title: Constants.TabBar.dashboard,
+            imageName: "house",
+            selectedImageName: "house.fill",
+            selectedImageTintColor: .label
         )
 
-        let favoritesViewController = favoritesStoryboard.instantiateInitialViewController() as! FavoritesViewController
-        let favoritesNavigationController = UINavigationController(rootViewController: favoritesViewController)
-        favoritesNavigationController.topViewController?.title = "Favorites"
-        favoritesViewController.tabBarItem = UITabBarItem(
-            title: "Favorites",
-            image: UIImage(systemName: "heart"),
-            selectedImage: UIImage(systemName: "heart.fill")?.withRenderingMode(.alwaysOriginal).withTintColor(.systemRed)
+        let favoritesViewController = createTabBarItem(
+            viewController: FavoritesViewController.self,
+            title: Constants.TabBar.favorites,
+            imageName: "heart",
+            selectedImageName: "heart.fill",
+            selectedImageTintColor: .systemRed
         )
-
-        mainTabBarController.viewControllers = [dashboardNavigationController, favoritesNavigationController]
-
+        mainTabBarController.viewControllers = [dashboardViewController, favoritesViewController]
         window?.rootViewController = mainTabBarController
         window?.makeKeyAndVisible()
+    }
+
+    private func createTabBarItem(
+        viewController: UIViewController.Type,
+        title: String,
+        imageName: String,
+        selectedImageName: String,
+        selectedImageTintColor: UIColor
+    ) -> UIViewController {
+        let storyboard = UIStoryboard(name: title, bundle: nil)
+        let viewController: UIViewController = storyboard.instantiateInitialViewController() ?? UIViewController()
+        let navigationController = UINavigationController(rootViewController: viewController)
+        navigationController.topViewController?.title = title
+        navigationController.tabBarItem = UITabBarItem(
+            title: title,
+            image: UIImage(systemName: imageName),
+            selectedImage: UIImage(
+                systemName: selectedImageName
+            )?.withRenderingMode(.alwaysOriginal).withTintColor(selectedImageTintColor)
+        )
+        return navigationController
     }
 }
 
