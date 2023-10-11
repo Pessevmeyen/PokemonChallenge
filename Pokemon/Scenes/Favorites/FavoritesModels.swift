@@ -21,6 +21,8 @@ enum Favorites {
         struct ViewModel {
             var items: [CardCell.ViewModel]
             let isUnFavorited: Bool
+            let title: String?
+            let description: String?
         }
     }
 

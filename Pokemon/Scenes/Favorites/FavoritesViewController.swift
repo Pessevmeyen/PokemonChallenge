@@ -69,10 +69,6 @@ final class FavoritesViewController: UIViewController {
         let indexPath = collectionView.indexPathForItem(at: point)
         interactor?.unFavoriteCard(request: .init(index: indexPath?.row ?? 0))
     }
-
-    func setAlert() {
-        showAlert(title: "Successfully Unfavorited", message: "The Card successfully removed from favorites")
-    }
 }
 
 extension FavoritesViewController: CardsCollectionViewDelegate {
@@ -83,7 +79,12 @@ extension FavoritesViewController: CardsCollectionViewDelegate {
 
 extension FavoritesViewController: FavoritesDisplayLogic {
     func displayFavoritedCards(viewModel: Favorites.FavoritedCards.ViewModel) {
-        viewModel.isUnFavorited ? setAlert() : ()
+        if viewModel.isUnFavorited {
+            showAlert(
+                title: viewModel.title ?? "",
+                message: viewModel.description ?? ""
+            )
+        }
         self.viewModel = viewModel
         collectionView.viewModel = viewModel.items
         UIView.animate(withDuration: 0.5) { [weak self] in

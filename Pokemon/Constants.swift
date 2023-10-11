@@ -12,4 +12,12 @@ public enum Constants {
         static let dashboard: String = "Dashboard"
         static let favorites: String = "Favorites"
     }
+
+    enum Dashboard {
+        static let allowedCharacters: String = "0123456789"
+    }
+
+    enum CardDetails {
+        static let details: String = "Details"
+    }
 }

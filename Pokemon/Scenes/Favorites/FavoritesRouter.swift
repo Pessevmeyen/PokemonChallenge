@@ -24,7 +24,7 @@ final class FavoritesRouter: FavoritesRoutingLogic, FavoritesDataPassing {
     func routeToDetails() {
         let controller: CardDetailsViewController = UIApplication.getViewController()
         controller.router?.dataStore?.cardModel = dataStore?.cardModel
-        controller.title = "Details"
+        controller.title = Constants.CardDetails.details
         viewController?.navigationController?.pushViewController(controller, animated: true)
     }
 }

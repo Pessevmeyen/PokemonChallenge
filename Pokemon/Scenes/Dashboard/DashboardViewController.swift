@@ -103,7 +103,7 @@ extension DashboardViewController: UISearchBarDelegate {
     }
 
     func searchBar(_ searchBar: UISearchBar, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
-        let allowedCharacterSet = CharacterSet(charactersIn: "0123456789")
+        let allowedCharacterSet = CharacterSet(charactersIn: Constants.Dashboard.allowedCharacters)
         let replacementStringCharacterSet = CharacterSet(charactersIn: text)
         return allowedCharacterSet.isSuperset(of: replacementStringCharacterSet)
     }
