@@ -84,8 +84,8 @@ final class DashboardViewController: UIViewController {
     @objc func handleLongPress(gesture : UILongPressGestureRecognizer!) {
         if gesture.state != .began { return }
         let point = gesture.location(in: self.collectionView)
-        guard let indexPath = collectionView.indexPathForItem(at: point),
-              let item = viewModel?.items?[indexPath.row] else { return }
+        let indexPath = collectionView.indexPathForItem(at: point)
+        guard let item = viewModel?.items?[indexPath?.row ?? 0] else { return }
         let image = UIImage(systemName: "heart.fill")?.withRenderingMode(.alwaysOriginal).withTintColor(.systemRed)
         tabBarController?.tabBar.items?[1].image = image
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
@@ -129,10 +129,7 @@ extension DashboardViewController: DashboardDisplayLogic {
     }
 
     func displayAlert(alertModel: Dashboard.Alert.ViewModel) {
-        DispatchQueue.main.async { [weak self] in
-            guard let self else { return }
-            activityIndicator.stopAnimating()
-        }
+        activityIndicator.stopAnimating()
         setBlurryView()
         showAlert(title: alertModel.title, message: alertModel.description) {
             self.tabBarController?.tabBar.items?[1].image = UIImage(systemName: "heart")

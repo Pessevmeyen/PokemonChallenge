@@ -33,7 +33,7 @@ enum Dashboard {
         }
 
         struct ViewModel {
-            let items: [CardCell.ViewModel]?
+            var items: [CardCell.ViewModel]?
         }
     }
 

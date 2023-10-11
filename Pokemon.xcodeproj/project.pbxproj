@@ -12,6 +12,7 @@
 		19186FE02AD15966003147F9 /* Components in Frameworks */ = {isa = PBXBuildFile; productRef = 19186FDF2AD15966003147F9 /* Components */; };
 		191FBC512AD2EF2700EC2F48 /* DataStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 191FBC502AD2EF2700EC2F48 /* DataStorage */; };
 		191FBC522AD2EF2F00EC2F48 /* DataStorage in Resources */ = {isa = PBXBuildFile; fileRef = 191FBC4F2AD2EDBC00EC2F48 /* DataStorage */; };
+		192D52A32AD6E0E40047F934 /* DashboardWorkerSpy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192D52A22AD6E0E40047F934 /* DashboardWorkerSpy.swift */; };
 		1935EE692AD5EFCF00FB7E74 /* CardDetailsViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1935EE682AD5EFCF00FB7E74 /* CardDetailsViewControllerTests.swift */; };
 		195153742ACF772800677A97 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153732ACF772800677A97 /* AppDelegate.swift */; };
 		195153762ACF772800677A97 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153752ACF772800677A97 /* SceneDelegate.swift */; };
@@ -66,6 +67,7 @@
 /* Begin PBXFileReference section */
 		19186FDD2AD1572C003147F9 /* Components */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Components; sourceTree = "<group>"; };
 		191FBC4F2AD2EDBC00EC2F48 /* DataStorage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = DataStorage; sourceTree = "<group>"; };
+		192D52A22AD6E0E40047F934 /* DashboardWorkerSpy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardWorkerSpy.swift; sourceTree = "<group>"; };
 		1935EE662AD5EFCE00FB7E74 /* PokemonUnitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PokemonUnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1935EE682AD5EFCF00FB7E74 /* CardDetailsViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardDetailsViewControllerTests.swift; sourceTree = "<group>"; };
 		195153702ACF772800677A97 /* Pokemon Test.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Pokemon Test.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -270,6 +272,7 @@
 			isa = PBXGroup;
 			children = (
 				1988B9AB2AD609E0008143B9 /* DashboardRouterSpy.swift */,
+				192D52A22AD6E0E40047F934 /* DashboardWorkerSpy.swift */,
 			);
 			path = Spy;
 			sourceTree = "<group>";
@@ -440,6 +443,7 @@
 				19C660D52AD5F5620040AC59 /* FavoritesViewControllerUnitTests.swift in Sources */,
 				1988B9A72AD604AD008143B9 /* FavoritesRouterSpy.swift in Sources */,
 				1988B9AC2AD609E0008143B9 /* DashboardRouterSpy.swift in Sources */,
+				192D52A32AD6E0E40047F934 /* DashboardWorkerSpy.swift in Sources */,
 				1935EE692AD5EFCF00FB7E74 /* CardDetailsViewControllerTests.swift in Sources */,
 				1988B9A92AD609B2008143B9 /* DashboardViewControllerTests.swift in Sources */,
 			);
