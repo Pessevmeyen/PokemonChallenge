@@ -101,7 +101,7 @@
 		195153CA2ACF783800677A97 /* FavoritesModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesModels.swift; sourceTree = "<group>"; };
 		195153CB2ACF783800677A97 /* FavoritesWorker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesWorker.swift; sourceTree = "<group>"; };
 		195153CC2ACF783800677A97 /* FavoritesRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesRouter.swift; sourceTree = "<group>"; };
-		1988B9A42AD6033E008143B9 /* XCTestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = file; name = XCTestPlan.xctestplan; path = PokemonUnitTests/XCTestPlan.xctestplan; sourceTree = SOURCE_ROOT; };
+		1988B9A42AD6033E008143B9 /* XCTestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = XCTestPlan.xctestplan; path = PokemonUnitTests/XCTestPlan.xctestplan; sourceTree = SOURCE_ROOT; };
 		1988B9A62AD604AD008143B9 /* FavoritesRouterSpy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesRouterSpy.swift; sourceTree = "<group>"; };
 		1988B9A82AD609B2008143B9 /* DashboardViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewControllerTests.swift; sourceTree = "<group>"; };
 		1988B9AB2AD609E0008143B9 /* DashboardRouterSpy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardRouterSpy.swift; sourceTree = "<group>"; };
@@ -616,6 +616,8 @@
 				DEVELOPMENT_TEAM = A2X4D6G99N;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = NO;
+				ENABLE_TESTING_SEARCH_PATHS = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
