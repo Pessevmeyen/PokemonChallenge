@@ -14,9 +14,29 @@ protocol CardDetailsDisplayLogic: AnyObject {
 
 final class CardDetailsViewController: UIViewController {
 
-    @IBOutlet var imageView: UIImageView!
-    @IBOutlet var artistName: UILabel!
-    @IBOutlet var pokemonName: UILabel!
+    @IBOutlet var stackView: UIStackView!
+
+    lazy var imageView: UIImageView = {
+        let imageView = UIImageView()
+        imageView.setContentHuggingPriority(.defaultLow, for: .vertical)
+        imageView.contentMode = .scaleAspectFit
+        imageView.clipsToBounds = true
+        return imageView
+    }()
+
+    lazy var artistName: UILabel = setLabel()
+
+    lazy var pokemonName: UILabel = setLabel()
+    
+    lazy var textStackView: UIStackView = {
+        let stackView = UIStackView()
+        stackView.axis = .vertical
+        stackView.spacing = 4
+        stackView.addArrangedSubview(artistName)
+        stackView.addArrangedSubview(pokemonName)
+        stackView.heightAnchor.constraint(equalToConstant: 40).isActive = true
+        return stackView
+    }()
 
     var interactor: CardDetailsBusinessLogic?
     var router: (CardDetailsRoutingLogic & CardDetailsDataPassing)?
@@ -37,6 +57,14 @@ final class CardDetailsViewController: UIViewController {
         super.viewDidLoad()
         interactor?.fetchUIElements()
     }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        guard traitCollection.verticalSizeClass != previousTraitCollection?.verticalSizeClass else {
+            return
+        }
+        adjustLayout(for: traitCollection)
+    }
     
     // MARK: Setup
     
@@ -52,10 +80,44 @@ final class CardDetailsViewController: UIViewController {
         router.viewController = viewController
         router.dataStore = interactor
     }
+
+    func setLabel() -> UILabel {
+        let label = UILabel()
+        label.font = .systemFont(ofSize: 16, weight: .bold)
+        label.textColor = .systemGreen
+        label.textAlignment = .center
+        return label
+    }
+}
+
+extension CardDetailsViewController {
+    func adjustLayout(for traitCollection: UITraitCollection) {
+        if traitCollection.verticalSizeClass == .compact {
+            stackView.axis = .horizontal
+            stackView.distribution = .fillEqually
+            stackView.alignment = .center
+            imageView.setContentHuggingPriority(.defaultHigh, for: .horizontal)
+            imageView.contentMode = .scaleAspectFit
+            imageView.clipsToBounds = true
+            stackView.layoutIfNeeded()
+        } else {
+            stackView.axis = .vertical
+            stackView.distribution = .fill
+            stackView.alignment = .center
+            imageView.setContentHuggingPriority(.defaultLow, for: .vertical)
+            imageView.contentMode = .scaleAspectFit
+            imageView.clipsToBounds = true
+            stackView.layoutIfNeeded()
+        }
+    }
 }
 
 extension CardDetailsViewController: CardDetailsDisplayLogic {
     func displayUIElements(viewModel: CardDetails.Fetch.ViewModel) {
+        stackView.addArrangedSubview(imageView)
+        stackView.addArrangedSubview(textStackView)
+        stackView.layoutIfNeeded()
+        
         imageView.kf.setImage(with: URL(string: viewModel.imageURL))
         artistName.text = viewModel.artistName
         pokemonName.text = viewModel.pokemonName
