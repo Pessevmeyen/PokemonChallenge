@@ -16,8 +16,6 @@
 		1935EE692AD5EFCF00FB7E74 /* CardDetailsViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1935EE682AD5EFCF00FB7E74 /* CardDetailsViewControllerTests.swift */; };
 		195153742ACF772800677A97 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153732ACF772800677A97 /* AppDelegate.swift */; };
 		195153762ACF772800677A97 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153752ACF772800677A97 /* SceneDelegate.swift */; };
-		195153782ACF772800677A97 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195153772ACF772800677A97 /* ViewController.swift */; };
-		1951537B2ACF772800677A97 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 195153792ACF772800677A97 /* Main.storyboard */; };
 		1951537D2ACF772900677A97 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1951537C2ACF772900677A97 /* Assets.xcassets */; };
 		195153802ACF772900677A97 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1951537E2ACF772900677A97 /* LaunchScreen.storyboard */; };
 		195153B12ACF781F00677A97 /* Dashboard.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 195153AA2ACF781F00677A97 /* Dashboard.storyboard */; };
@@ -73,8 +71,6 @@
 		195153702ACF772800677A97 /* Pokemon Test.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Pokemon Test.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		195153732ACF772800677A97 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		195153752ACF772800677A97 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		195153772ACF772800677A97 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-		1951537A2ACF772800677A97 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		1951537C2ACF772900677A97 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1951537F2ACF772900677A97 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		195153812ACF772900677A97 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -180,8 +176,6 @@
 				195153A62ACF776400677A97 /* Scenes */,
 				195153732ACF772800677A97 /* AppDelegate.swift */,
 				195153752ACF772800677A97 /* SceneDelegate.swift */,
-				195153772ACF772800677A97 /* ViewController.swift */,
-				195153792ACF772800677A97 /* Main.storyboard */,
 				1951537C2ACF772900677A97 /* Assets.xcassets */,
 				1951537E2ACF772900677A97 /* LaunchScreen.storyboard */,
 				195153812ACF772900677A97 /* Info.plist */,
@@ -427,7 +421,6 @@
 				195153802ACF772900677A97 /* LaunchScreen.storyboard in Resources */,
 				195153CD2ACF783800677A97 /* Favorites.storyboard in Resources */,
 				1951537D2ACF772900677A97 /* Assets.xcassets in Resources */,
-				1951537B2ACF772800677A97 /* Main.storyboard in Resources */,
 				19B5A6A42AD0706C0063E1CD /* Extensions in Resources */,
 				195153B12ACF781F00677A97 /* Dashboard.storyboard in Resources */,
 			);
@@ -453,7 +446,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				195153782ACF772800677A97 /* ViewController.swift in Sources */,
 				195153CF2ACF783800677A97 /* FavoritesPresenter.swift in Sources */,
 				195153C22ACF782C00677A97 /* CardDetailsInteractor.swift in Sources */,
 				19B5A6B72AD07E320063E1CD /* MainTabBarViewController.swift in Sources */,
@@ -489,14 +481,6 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
-		195153792ACF772800677A97 /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				1951537A2ACF772800677A97 /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
 		1951537E2ACF772900677A97 /* LaunchScreen.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (

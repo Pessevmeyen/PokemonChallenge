@@ -45,7 +45,6 @@ public class NetworkingManager: NetworkManagerProtocol {
     }
 }
 
-//TODO: - Burası usecase mi oluyor bunu dosyalama olarak nereye koymalıyım?
 public class StubNetworkManager: NetworkManagerProtocol {
     public static func fetchData<T: Decodable>(
         _ type: T.Type, endpoint: Endpoint, method: Alamofire.HTTPMethod = .get, completion: @escaping ((Result<T?, Error>) -> Void)

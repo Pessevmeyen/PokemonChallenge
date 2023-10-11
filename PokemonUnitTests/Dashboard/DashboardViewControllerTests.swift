@@ -77,8 +77,6 @@ final class DashboardViewControllerTests: XCTestCase {
         let domain = Bundle.main.bundleIdentifier ?? ""
         UserDefaults.standard.removePersistentDomain(forName: domain)
         UserDefaults.standard.synchronize()
-
-        let key = UserDefaultsHelperKeys.favorite
         // When
         viewController.collectionView.indexPathForItem(at: .zero)
         gestureRecognizer.state = .began
@@ -86,7 +84,7 @@ final class DashboardViewControllerTests: XCTestCase {
         viewController.viewModel?.items = setCardModel()
         viewController.collectionView.reloadData()
         viewController.handleLongPress(gesture: gestureRecognizer)
-        favoritedData = UserDefaultsHelper.shared.load(for: key)
+        favoritedData = UserDefaultsHelper.shared.load(for: UserDefaultsHelperKeys.favorite)
         // Then
         XCTAssertFalse(favoritedData?.isEmpty ?? true)
     }
