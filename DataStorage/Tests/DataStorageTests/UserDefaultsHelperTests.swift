@@ -43,7 +43,7 @@ class UserDefaultsHelperTests: XCTestCase {
         // Given
         let helper = UserDefaultsHelper.shared
         let key = UserDefaultsHelperKeys.favorite
-        let testData = TestData().name
+        let testData = TestData()
         // When
         helper.save(testData, for: key)
         let loadedData: [TestData] = helper.remove(at: 1, forKey: key)
