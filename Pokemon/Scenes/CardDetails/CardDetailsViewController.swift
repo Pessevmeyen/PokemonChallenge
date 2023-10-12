@@ -93,22 +93,18 @@ final class CardDetailsViewController: UIViewController {
 extension CardDetailsViewController {
     func adjustLayout(for traitCollection: UITraitCollection) {
         if traitCollection.verticalSizeClass == .compact {
-            stackView.axis = .horizontal
-            stackView.distribution = .fillEqually
-            stackView.alignment = .center
-            imageView.setContentHuggingPriority(.defaultHigh, for: .horizontal)
-            imageView.contentMode = .scaleAspectFit
-            imageView.clipsToBounds = true
-            stackView.layoutIfNeeded()
+            setOrientationLayout(axis: .horizontal, distribution: .fillEqually)
         } else {
-            stackView.axis = .vertical
-            stackView.distribution = .fill
-            stackView.alignment = .center
-            imageView.setContentHuggingPriority(.defaultLow, for: .vertical)
-            imageView.contentMode = .scaleAspectFit
-            imageView.clipsToBounds = true
-            stackView.layoutIfNeeded()
+            setOrientationLayout(axis: .vertical, distribution: .fill)
         }
+    }
+}
+
+extension CardDetailsViewController {
+    func setOrientationLayout(axis: NSLayoutConstraint.Axis, distribution: UIStackView.Distribution) {
+        stackView.axis = axis
+        stackView.distribution = distribution
+        imageView.setContentHuggingPriority(.defaultHigh, for: axis)
     }
 }
 
@@ -116,7 +112,10 @@ extension CardDetailsViewController: CardDetailsDisplayLogic {
     func displayUIElements(viewModel: CardDetails.Fetch.ViewModel) {
         stackView.addArrangedSubview(imageView)
         stackView.addArrangedSubview(textStackView)
-        stackView.layoutIfNeeded()
+
+        if UIDevice.current.orientation.isLandscape {
+            setOrientationLayout(axis: .horizontal, distribution: .fillEqually)
+        }
         
         imageView.kf.setImage(with: URL(string: viewModel.imageURL))
         artistName.text = viewModel.artistName
