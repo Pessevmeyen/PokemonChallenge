@@ -45,7 +45,6 @@ class CardsCollectionViewTests: XCTestCase {
         let viewModel = setCardModel()
         // When
         collectionView.viewModel = viewModel
-        let numberOfItems = collectionView.collectionView(collectionView, numberOfItemsInSection: 0)
         collectionView.delegate?.collectionView?(collectionView, didSelectItemAt: indexPath)
         // Then
         XCTAssertTrue(delegate.didSelectItemAtCalled)
