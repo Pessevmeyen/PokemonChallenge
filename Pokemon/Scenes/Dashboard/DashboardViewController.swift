@@ -77,7 +77,7 @@ final class DashboardViewController: UIViewController {
     func setBlurryView() {
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
-            blurView.isHidden = activityIndicator.isHidden
+            self.blurView.isHidden = self.activityIndicator.isHidden
         }
     }
 

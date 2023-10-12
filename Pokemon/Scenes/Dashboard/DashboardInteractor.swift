@@ -42,7 +42,7 @@ final class DashboardInteractor: DashboardBusinessLogic, DashboardDataStore {
             guard let self else { return }
             switch result {
             case let .success(response):
-                cardModels = response?.cards.map {
+                self.cardModels = response?.cards.map {
                     .init(
                         imageURL: $0.imageUrl ?? "",
                         imageURLWithHighResolution: $0.imageUrlHighResolution ?? "",
@@ -51,9 +51,9 @@ final class DashboardInteractor: DashboardBusinessLogic, DashboardDataStore {
                         health: Int($0.hp ?? "") ?? 0
                     )
                 }
-                presenter?.presentFilteredCards(response: .init(items: cardModels ?? []))
+                self.presenter?.presentFilteredCards(response: .init(items: self.cardModels ?? []))
             case let .failure(error):
-                presenter?.presentAlert(
+                self.presenter?.presentAlert(
                     response: .init(
                         title: "Error",
                         description: error.localizedDescription
@@ -71,7 +71,7 @@ final class DashboardInteractor: DashboardBusinessLogic, DashboardDataStore {
     func favoriteCard(request: Dashboard.FavoriteCard.Request) {
         let item = request.item
         UserDefaultsHelper.shared.save(item, for: .favorite)
-        presenter?.presentAlert(
+        self.presenter?.presentAlert(
             response: .init(
                 title: "Successfully Saved",
                 description: "The Card has successfully added to favorites"

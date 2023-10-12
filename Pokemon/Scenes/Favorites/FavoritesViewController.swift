@@ -89,7 +89,7 @@ extension FavoritesViewController: FavoritesDisplayLogic {
         collectionView.viewModel = viewModel.items
         UIView.animate(withDuration: 0.5) { [weak self] in
             guard let self else { return }
-            collectionView.reloadData()
+            self.collectionView.reloadData()
         }
     }
 
