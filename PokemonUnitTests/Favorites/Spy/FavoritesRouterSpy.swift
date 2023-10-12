@@ -12,7 +12,7 @@ final class FavoritesRouterSpy: FavoritesRoutingLogic, FavoritesDataPassing {
     var dataStore: FavoritesDataStore?
 
     var routeToDetailsCalled = false
-    func routeToDetails() {
+    func routeToCardDetails() {
         routeToDetailsCalled = true
     }
 }

@@ -29,6 +29,15 @@ final class CardDetailsViewControllerTests: XCTestCase {
         XCTAssertEqual(viewController.pokemonName.text, "Name: Pikachu")
     }
 
+    func testOrientation() {
+        // Given
+        let regularTraitCollection = UITraitCollection(verticalSizeClass: .compact)
+        // When
+        viewController.traitCollectionDidChange(regularTraitCollection)
+        // Then
+        XCTAssertEqual(viewController.stackView.axis, .vertical)
+    }
+
     func setCardModel() -> CardCell.ViewModel {
         .init(
             imageURL: "https://images.pokemontcg.io/det1/6.png",

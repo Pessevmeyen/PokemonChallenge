@@ -94,6 +94,6 @@ extension FavoritesViewController: FavoritesDisplayLogic {
     }
 
     func displayCardDetails() {
-        router?.routeToDetails()
+        router?.routeToCardDetails()
     }
 }

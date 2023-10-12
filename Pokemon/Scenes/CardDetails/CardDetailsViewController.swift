@@ -92,9 +92,10 @@ final class CardDetailsViewController: UIViewController {
 
 extension CardDetailsViewController {
     func adjustLayout(for traitCollection: UITraitCollection) {
-        if traitCollection.verticalSizeClass == .compact {
+        switch traitCollection.verticalSizeClass {
+        case .compact:
             setOrientationLayout(axis: .horizontal, distribution: .fillEqually)
-        } else {
+        default:
             setOrientationLayout(axis: .vertical, distribution: .fill)
         }
     }

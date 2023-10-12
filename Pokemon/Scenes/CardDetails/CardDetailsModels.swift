@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import UIKit
 
 // swiftlint:disable nesting
 enum CardDetails {
