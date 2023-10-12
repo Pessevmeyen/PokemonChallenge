@@ -75,10 +75,7 @@ final class DashboardViewController: UIViewController {
     }
 
     func setBlurryView() {
-        DispatchQueue.main.async { [weak self] in
-            guard let self else { return }
-            blurView.isHidden = activityIndicator.isHidden
-        }
+        blurView.isHidden = activityIndicator.isHidden
     }
 
     @objc func handleLongPress(gesture : UILongPressGestureRecognizer!) {
@@ -88,9 +85,6 @@ final class DashboardViewController: UIViewController {
         guard let item = viewModel?.items?[indexPath?.row ?? 0] else { return }
         let image = UIImage(systemName: "heart.fill")?.withRenderingMode(.alwaysOriginal).withTintColor(.systemRed)
         tabBarController?.tabBar.items?[1].image = image
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            self.tabBarController?.tabBar.items?[1].image = UIImage(systemName: "heart")
-        }
         interactor?.favoriteCard(request: .init(item: item))
     }
 }
@@ -125,7 +119,7 @@ extension DashboardViewController: DashboardDisplayLogic {
     }
 
     func displayCardDetails() {
-        router?.routeToDetails()
+        router?.routeToCardDetails()
     }
 
     func displayAlert(alertModel: Dashboard.Alert.ViewModel) {
