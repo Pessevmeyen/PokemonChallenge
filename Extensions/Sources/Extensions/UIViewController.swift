@@ -11,6 +11,7 @@ import UIKit
 public extension UIViewController {
     func setDismissKeyboard() {
         let gesture = UITapGestureRecognizer(target: self, action: #selector(handleTap))
+        gesture.cancelsTouchesInView = false
         view.addGestureRecognizer(gesture)
     }
 
