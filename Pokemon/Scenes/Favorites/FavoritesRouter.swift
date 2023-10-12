@@ -9,7 +9,7 @@ import Foundation
 import UIKit
 
 protocol FavoritesRoutingLogic: AnyObject {
-    func routeToDetails()
+    func routeToCardDetails()
 }
 
 protocol FavoritesDataPassing: AnyObject {
@@ -21,7 +21,7 @@ final class FavoritesRouter: FavoritesRoutingLogic, FavoritesDataPassing {
     weak var viewController: FavoritesViewController?
     var dataStore: FavoritesDataStore?
 
-    func routeToDetails() {
+    func routeToCardDetails() {
         let controller: CardDetailsViewController = UIApplication.getViewController()
         controller.router?.dataStore?.cardModel = dataStore?.cardModel
         controller.title = Constants.CardDetails.details

@@ -122,7 +122,7 @@ extension DashboardViewController: DashboardDisplayLogic {
     }
 
     func displayCardDetails() {
-        router?.routeToDetails()
+        router?.routeToCardDetails()
     }
 
     func displayAlert(alertModel: Dashboard.Alert.ViewModel) {
