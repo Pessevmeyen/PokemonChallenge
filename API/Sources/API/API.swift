@@ -15,9 +15,4 @@ public enum API {
         guard let url = URL(string: urlString) else { fatalError("Could not initialize URL '\(urlString)'") }
         return url
     }
-
-    static func getHeaders() -> [String: String] {
-        let headers = [String: String]()
-        return headers
-    }
 }
