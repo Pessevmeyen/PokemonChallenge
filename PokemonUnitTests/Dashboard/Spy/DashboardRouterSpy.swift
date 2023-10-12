@@ -12,7 +12,7 @@ final class DashboardRouterSpy: DashboardRoutingLogic, DashboardDataPassing {
     var dataStore: DashboardDataStore?
 
     var routeToDetailsCalled = false
-    func routeToDetails() {
+    func routeToCardDetails() {
         routeToDetailsCalled = true
     }
 }
