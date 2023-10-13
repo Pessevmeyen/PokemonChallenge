@@ -1,0 +1,52 @@
+{
+  "configurations" : [
+    {
+      "id" : "D6899178-B335-412C-B83A-5FE509D20D3B",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:API",
+        "identifier" : "APITests",
+        "name" : "APITests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Components",
+        "identifier" : "ComponentsTests",
+        "name" : "ComponentsTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:DataStorage",
+        "identifier" : "DataStorageTests",
+        "name" : "DataStorageTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Extensions",
+        "identifier" : "ExtensionsTests",
+        "name" : "ExtensionsTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Pokemon.xcodeproj",
+        "identifier" : "1935EE652AD5EFCE00FB7E74",
+        "name" : "PokemonUnitTests"
+      }
+    }
+  ],
+  "version" : 1
+}

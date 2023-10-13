@@ -1,0 +1,28 @@
+//
+//  CardDetailsModels.swift
+//  Pokemon
+//
+//  Created by Furkan Erucar on 6.10.2023.
+//
+
+import Foundation
+
+// swiftlint:disable nesting
+enum CardDetails {
+    enum Fetch {
+        struct Request {}
+        
+        struct Response {
+            let imageURL: String
+            let artistName: String
+            let pokemonName: String
+        }
+        
+        struct ViewModel {
+            let imageURL: String
+            let artistName: String
+            let pokemonName: String
+        }
+    }
+}
+// swiftlint:enable nesting

@@ -1,9 +1,6 @@
-//
-//  Development.xcconfig
-//  PokemonChallenge
-//
-//  Created by Furkan MobBook on 6.10.2023.
-//
-
-// Configuration settings file format documentation can be found at:
-// https://help.apple.com/xcode/#/dev745c5c974
+APP_NAME = Pokemon Test
+BUNDLE_ID = com.furkan.pokemonChallenge.dev
+BASE_URL = https:/$()/api.pokemontcg.io
+INSTALL_OWNER = furkan
+APP_VERSION = 0.0.1
+PROJECT_VERSION = 1
